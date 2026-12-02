@@ -46,6 +46,8 @@
   .meta dt { font-size: 13px; color: var(--ink-3); }
   .meta dd { margin: 6px 0 0; font-size: 14px; font-weight: 500; line-height: 1.6; }
   .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  /* 4 個數字時排成 2 × 2，避免第 4 個單獨掉到下一行 */
+  .kpis:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpis b { display: block; font-size: 34px; font-weight: 300; line-height: 1.2; overflow-wrap: anywhere; }
   .kpis span { font-size: 13px; color: var(--ink-3); }
   /* 大數字的 % 與斜線縮小，數字本身是重點 */
@@ -252,3 +254,20 @@
   .tk-cause-by { margin-right: 8px; vertical-align: 1px; }
   .tk-metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .tk-metrics .metric { min-width: 0; }
+
+/* 任務卡標題下的一句話成果 */
+.tk-gist { margin: -2px 0 12px; font-size: 15px; line-height: 1.6; color: var(--accent, #2F64A8); font-weight: 600; }
+/* 示意對話：改前、改後兩欄 */
+.chat { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.chat-col { background: var(--surface); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.chat-col > small { font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: .04em; }
+.chat-col.after > small { color: var(--accent, #2F64A8); }
+.chat .bubble { max-width: 88%; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.6; background: #fff; color: var(--ink); border: 1px solid var(--line, #DCE3EC); }
+.chat .bubble.guest { align-self: flex-start; }
+.chat .bubble.ai { align-self: flex-end; background: var(--ink); color: #fff; border-color: transparent; }
+.chat .bubble .who { display: block; font-size: 11px; font-weight: 600; opacity: .7; margin-bottom: 2px; }
+.tk-metrics.small { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.tk-metrics.small .metric { padding: 8px 12px; }
+.tk-metrics.small b { font-size: 16px; }
+.tk-body > p + .tk-quote { margin-top: 10px; margin-bottom: 0; }
+.role-agent { background: #fff; border: 1px solid var(--accent); color: var(--accent); padding: 3px 8px; }

@@ -78,7 +78,7 @@ const stepArt: Record<string, StepArtName> = { Discover: 'discover', Define: 'de
               <h3>{phrases(c.cardTitle[lang]).map((ph) => <span class="ph">{ph}</span>)}</h3>
               <p>{c.lead[lang]}</p>
               <div class="chips">{c.chips.map((ch, i) => <span class={i === 0 ? 'chip gold' : 'chip'}>{ch}</span>)}</div>
-              <div class="kpis">{c.kpis.map(([v, l]) => <div><b set:html={unitHtml(v, lang)} /><span>{words(l[lang]).map((w) => w === ' ' ? ' ' : <span class="wd">{w}</span>)}</span></div>)}</div>
+              <div class="kpis">{c.kpis.slice(0, 3).map(([v, l]) => <div><b set:html={unitHtml(v, lang)} /><span>{words(l[lang]).map((w) => w === ' ' ? ' ' : <span class="wd">{w}</span>)}</span></div>)}</div>
               <span class="more">{ui.case.read[lang]}</span>
             </div>
           </a>

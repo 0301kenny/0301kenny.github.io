@@ -7,9 +7,10 @@ const b = (zh: string, en: string): T => ({ 'zh-tw': zh, en });
 export type Cap = 'pm' | 'ui' | 'fe';
 
 /** 任務卡上的角色：我、AI、Codex、程式、顧問、客人、團隊、工程師 */
-export type Role = 'me' | 'ai' | 'codex' | 'code' | 'advisor' | 'guest' | 'team' | 'eng';
+/** ai：開發用的 Claude Code；agent：產品裡的 AI agent 助理 */
+export type Role = 'me' | 'ai' | 'agent' | 'codex' | 'code' | 'advisor' | 'guest' | 'team' | 'eng';
 
-export type DiagramKind = 'channels' | 'rules' | 'funnel' | 'groups' | 'triad' | 'mentor' | 'bars' | 'memflow' | 'correction' | 'plan' | 'latency' | 'ia' | 'loop' | 'resume';
+export type DiagramKind = 'channels' | 'rules' | 'funnel' | 'groups' | 'triad' | 'mentor' | 'bars' | 'memflow' | 'correction' | 'plan' | 'latency' | 'ia' | 'loop' | 'resume' | 'modes' | 'scores' | 'replyflow' | 'privacy';
 
 export type Block =
   | { t: 'p'; text: T; todo?: boolean }
@@ -32,12 +33,18 @@ export type Block =
       /** 原話是誰說的（預設是我）；quoteLabel 可覆寫標籤文字，例如「真人顧問」 */
       quoteBy?: Role; quoteLabel?: T;
       /** 最後一列的名稱：決策、發現、交付、測驗結果（預設「成果」） */
+      /** 標題下的一句話成果，讓讀者不用讀完整張卡就知道結果 */
+      gist?: T;
+      /** 盤點數量這類投入數字，用縮小的數字卡，避免和成效混在一起 */
+      metricsSmall?: boolean;
       rtype?: 'decision' | 'finding' | 'delivery' | 'test'; steps?: { by: Role; text: T }[]; metrics?: { label: T; before?: string; after: string; unit?: T }[] }
   | { t: 'list'; items: T[]; ordered?: boolean }
   | { t: 'diagram'; kind: DiagramKind; caption: T }
   | { t: 'versions'; items: [string | T, T][] }
   | { t: 'compare'; ai: T; me: T; source: T; title?: T; aiLabel?: T; meLabel?: T }
-  | { t: 'more'; label: T; blocks: Block[] };
+  | { t: 'more'; label: T; blocks: Block[] }
+  /** 示意對話：改前、改後兩欄，每則訊息標出是客人還是 AI */
+  | { t: 'chat'; caption: T; before: ['guest' | 'ai', T][]; after: ['guest' | 'ai', T][] };
 
 export interface Section {
   id: string;

@@ -70,6 +70,26 @@ const pct = [
   { label: [t('全體填答', 'All respondents')], v: 56, n: '24/43', fill: 'var(--d-ink-3)' },
   { label: [t('有在實踐', 'Practicing')], v: 25, n: '3/12', fill: 'var(--d-ink)' },
 ];
+
+// Case 07
+const L = (zhLines: string[], enLines: string[]) => (zh ? zhLines : enLines);
+const modes = [
+  { title: t('顧問助理', 'Advisor assistant'), rows: [L(['顧問'], ['Advisors']), L(['低：顧問自己判斷'], ['Low: advisor', 'judges']), L(['顧問主動詢問'], ['Advisor asks'])], pick: false },
+  { title: t('客人管家', 'Guest concierge'), rows: [L(['客人'], ['Guests']), L(['最高：直接傳給客人'], ['Highest: goes', 'straight to guests']), L(['幾乎沒有'], ['Almost none'])], pick: false },
+  { title: t('幫顧問擬稿', 'Drafts for advisors'), rows: [L(['客人（經過顧問）'], ['Guests, via', 'advisors']), L(['低：顧問先看過'], ['Low: advisor', 'reviews first']), L(['每則由顧問確認'], ['Advisor approves', 'every reply'])], pick: true },
+];
+const modeRows = [t('服務對象', 'Serves'), t('答錯的代價', 'Cost of a wrong answer'), t('人工介入', 'Human in the loop')];
+const scores = [
+  { label: L(['第 3 版改版前'], ['Version 3, before']), v: 12.6, fill: 'var(--d-ink-3)' },
+  { label: L(['新做法', '＋較便宜的 AI'], ['New design', '+ cheaper AI']), v: 15.9, fill: '#7FA3D1' },
+  { label: L(['新做法', '＋較強的 AI'], ['New design', '+ stronger AI']), v: 17.4, fill: 'var(--d-gold)' },
+];
+const SW = 270; // 20 分的長條寬度
+const replyRows = [
+  { title: t('第 3 版改版前', 'Version 3, before'), steps: [L(['只看切開的', '一小段對話'], ['Sees only a', 'slice of chat']), L(['每一步都有', '規則關卡'], ['Rule checks', 'at every step']), L(['AI 助理', '寫回覆'], ['Assistant', 'writes reply']), L(['出錯就', '再加一條規則'], ['Each mistake', 'adds a rule'])] },
+  { title: t('新做法', 'New design'), steps: [L(['看完整段對話'], ['Reads the', 'whole chat']), L(['自己查價格、', '酒店與會員規則'], ['Looks up prices,', 'hotels, rules']), L(['AI 助理', '寫回覆'], ['Assistant', 'writes reply']), L(['送出前', '只檢查一次'], ['One check', 'before sending'])] },
+];
+const privSteps = [L(['2,734 段', '官網聊天對話'], ['2,734 website', 'chats']), L(['先標 50 段', '當標準答案'], ['50 chats marked', 'as answer key']), L(['分 16 批', '逐段讀內容'], ['Read in full,', 'in 16 batches']), L(['我抽查', '兩次才放行'], ['Two spot checks', 'before approval'])];
 ---
 <div class="diagram">
   {kind === 'channels' && (
@@ -355,6 +375,73 @@ const pct = [
       <path d="M418 82 C418 140, 64 140, 64 88" fill="none" stroke="var(--d-gold)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-l)" />
       <text x="240" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="var(--d-gold)">{t('又回到同一頁，繞成迴圈', 'Loops back to the same page')}</text>
       <text x="240" y="180" text-anchor="middle" font-size="13" fill="var(--d-ink-3)">{t('客人以為酒店不存在，其實只是載入失敗', "Guests think the hotel is gone; it just failed to load")}</text>
+    </svg>
+  )}
+  {kind === 'modes' && (
+    <svg viewBox="0 0 480 290" role="img" aria-label={t('三種 AI 產品模式比較：顧問助理、客人管家、幫顧問擬稿；選定幫顧問擬稿，因為答錯時顧問會先看過', 'Three AI product modes compared: advisor assistant, guest concierge, and drafting for advisors; drafting was chosen because advisors review every reply before it goes out')}>
+      {modes.map((m, i) => (
+        <g>
+          <rect x={10 + i * 156} y="10" width="148" height="236" rx="12" fill={m.pick ? 'var(--d-gold-soft)' : 'var(--d-bg)'} stroke={m.pick ? 'var(--d-gold)' : 'var(--d-line)'} stroke-width={m.pick ? 2 : 1} />
+          <text x={84 + i * 156} y="42" text-anchor="middle" font-size="16" font-weight="700" fill={m.pick ? 'var(--d-gold)' : 'var(--d-ink)'}>{m.title}</text>
+          {m.rows.map((lines, r) => (
+            <g>
+              <text x={22 + i * 156} y={78 + r * 58} font-size="12" fill="var(--d-ink-3)">{modeRows[r]}</text>
+              {lines.map((ln, k) => <text x={22 + i * 156} y={98 + r * 58 + k * LH} font-size="14" font-weight={r === 1 ? '600' : '400'} fill="var(--d-ink)">{ln}</text>)}
+            </g>
+          ))}
+        </g>
+      ))}
+      <text x="240" y="276" text-anchor="middle" font-size="13" fill="var(--d-ink-2)">{t('AI agent 助理的自動回覆只保留成測試開關', 'The assistant’s auto-reply kept only as a test switch')}</text>
+    </svg>
+  )}
+  {kind === 'scores' && (
+    <svg viewBox="0 0 480 168" role="img" aria-label={t('同樣 15 段對話的評分（滿分 20）：第 3 版改版前 12.6 分、新做法搭配較便宜的 AI 15.9 分、新做法搭配較強的 AI 17.4 分', 'Scores on the same 15 conversations, out of 20: original design 12.6, new design with a cheaper AI 15.9, new design with a stronger AI 17.4')}>
+      {scores.map((sc, i) => (
+        <g>
+          {sc.label.map((ln, k) => <text x="10" y={(sc.label.length === 1 ? 34 : 26) + i * 54 + k * LH} font-size="14" fill="var(--d-ink)" font-weight={i === 2 ? '600' : '400'}>{ln}</text>)}
+          <rect x="140" y={14 + i * 54} width={SW} height="28" rx="6" fill="var(--d-surface)" />
+          <rect x="140" y={14 + i * 54} width={(SW * sc.v) / 20} height="28" rx="6" fill={sc.fill} />
+          <text x={148 + (SW * sc.v) / 20} y={34 + i * 54} font-size="15" font-weight="700" fill="var(--d-ink)">{sc.v}</text>
+        </g>
+      ))}
+    </svg>
+  )}
+  {kind === 'replyflow' && (
+    <svg viewBox="0 0 480 214" role="img" aria-label={t('第 3 版改版前：只看一小段對話、每一步都有規則關卡、AI 寫回覆、出錯就再加規則；新做法：看完整段對話、自己查價格與酒店資料、AI 寫回覆、送出前只檢查一次', 'Original: sees a slice of the chat, rule checks at every step, AI writes, each mistake adds a rule. New: reads the whole chat, looks up prices and hotels itself, AI writes, one check before sending')}>
+      <defs><marker id="arr-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--d-ink-3)" /></marker></defs>
+      {replyRows.map((row, ri) => (
+        <g>
+          <text x="10" y={20 + ri * 108} font-size="13" font-weight="600" fill={ri === 0 ? 'var(--d-ink-3)' : 'var(--d-gold)'}>{row.title}</text>
+          {row.steps.map((lines, i) => (
+            <g>
+              <rect x={10 + i * 118} y={30 + ri * 108} width="108" height="60" rx="10" fill={ri === 1 ? (i === 3 ? 'var(--d-ink)' : 'var(--d-gold-soft)') : 'var(--d-bg)'} stroke={ri === 1 ? 'none' : 'var(--d-line)'} />
+              {lines.map((ln, k) => <text x={64 + i * 118} y={(lines.length === 1 ? 65 : 56) + ri * 108 + k * LH} text-anchor="middle" font-size={zh ? 14 : 12} fill={ri === 1 && i === 3 ? '#fff' : 'var(--d-ink)'} font-weight={ri === 1 && i === 3 ? '600' : '400'}>{ln}</text>)}
+              {i < 3 && <line x1={118 + i * 118} y1={60 + ri * 108} x2={126 + i * 118} y2={60 + ri * 108} stroke="var(--d-ink-3)" stroke-width="1.5" marker-end="url(#arr-f)" />}
+            </g>
+          ))}
+        </g>
+      ))}
+    </svg>
+  )}
+  {kind === 'privacy' && (
+    <svg viewBox="0 0 480 214" role="img" aria-label={t('個資處理流程：2,734 段官網聊天對話，先標 50 段當標準答案，分 16 批逐段讀內容，我抽查兩次才放行；2,730 段可以使用，4 段沒把握的另外隔離', 'Personal-data process: 2,734 website chats, 50 marked as an answer key, read in full in 16 batches, two spot checks before approval; 2,730 chats usable, 4 uncertain ones set aside')}>
+      <defs><marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--d-ink-3)" /></marker></defs>
+      <text x="10" y="18" font-size="12" fill="var(--d-ink-3)">{t('原始對話只放在本機的加密檔', 'Originals stay in an encrypted file on my computer')}</text>
+      {privSteps.map((lines, i) => (
+        <g>
+          <rect x={10 + i * 118} y="28" width="108" height="60" rx="10" fill="var(--d-bg)" stroke="var(--d-line)" />
+          {lines.map((ln, k) => <text x={64 + i * 118} y={54 + k * LH} text-anchor="middle" font-size={zh ? 14 : 12} fill="var(--d-ink)">{ln}</text>)}
+          {i < 3 && <line x1={118 + i * 118} y1="58" x2={126 + i * 118} y2="58" stroke="var(--d-ink-3)" stroke-width="1.5" marker-end="url(#arr-p)" />}
+        </g>
+      ))}
+      <path d="M418 88 V110 H300 V126" fill="none" stroke="var(--d-ink-3)" stroke-width="1.5" marker-end="url(#arr-p)" />
+      <path d="M418 110 V126" fill="none" stroke="var(--d-ink-3)" stroke-width="1.5" marker-end="url(#arr-p)" />
+      <rect x="236" y="132" width="128" height="52" rx="10" fill="var(--d-ink)" />
+      <text x="300" y="163" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">{t('2,730 段可使用', '2,730 usable')}</text>
+      <rect x="372" y="132" width="98" height="52" rx="10" fill="var(--d-surface)" stroke="var(--d-ink-3)" stroke-dasharray="4 3" />
+      <text x="421" y="155" text-anchor="middle" font-size="13" fill="var(--d-ink)">{t('4 段沒把握', '4 uncertain')}</text>
+      <text x="421" y="173" text-anchor="middle" font-size="13" fill="var(--d-ink)">{t('另外隔離', 'set aside')}</text>
+      <text x="10" y="206" font-size="12" fill="var(--d-ink-3)">{t('依事先和公司定好的 8 條資料使用規則處理', 'Handled under 8 data-use rules agreed with the company')}</text>
     </svg>
   )}
 </div>

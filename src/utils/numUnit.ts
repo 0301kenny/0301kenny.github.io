@@ -11,6 +11,7 @@ function part(p: string, lang: Lang): string {
     .replace(/^~/, '<span class="pre up">~</span>')
     .replace(/\s*秒$/, () => `<span class="u sp">${lang === 'en' ? 's' : '秒'}</span>`)
     .replace(/\s*分鐘$/, () => `<span class="u sp">${lang === 'en' ? ' min' : '分鐘'}</span>`)
+    .replace(/\s*天$/, () => `<span class="u sp">${lang === 'en' ? ' days' : '天'}</span>`)
     .replace(/%/g, '<span class="u">%</span>')
     .replace(/\+$/, '<span class="u up">+</span>');
 }

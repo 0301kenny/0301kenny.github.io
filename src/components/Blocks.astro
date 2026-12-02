@@ -72,13 +72,14 @@ const { blocks, lang } = Astro.props;
     case 'task': {
       const roleName = (r: Role) => roleLabel[r][lang];
       const zh = lang === 'zh-tw';
+      const quoteBox = bk.quote && <blockquote class="tk-quote"><span class={`role role-${bk.quoteBy ?? 'me'}`}>{bk.quoteLabel ? bk.quoteLabel[lang] : roleName(bk.quoteBy ?? 'me')}</span><span>{bk.quote[lang]}{bk.quoteNote && <small class="tk-quote-note">{bk.quoteNote[lang]}</small>}</span></blockquote>;
       if (!bk.steps) return (
         <div class="task">
           <span class="task-no">{zh ? `任務 ${bk.no}` : `Task ${bk.no}`}</span>
           <h4>{phrases(bk.title[lang]).map((ph) => <span class="ph">{ph}</span>)}</h4>
           <dl>
             <div><dt>{zh ? '遇到的問題' : 'Problem'}</dt><dd>{bk.problem[lang]}</dd></div>
-            <div><dt>{zh ? '怎麼想' : 'Thinking'}</dt><dd>{bk.think[lang]}</dd></div>
+            <div><dt>{zh ? '怎麼想' : 'Thinking'}</dt><dd>{bk.think?.[lang]}</dd></div>
             <div><dt>{zh ? '怎麼解' : 'Approach'}</dt><dd>{bk.solve?.[lang]}</dd></div>
             <div class="res"><dt>{zh ? '成果' : 'Result'}</dt><dd>{bk.result[lang]}{bk.todo && <Todo lang={lang} />}</dd></div>
           </dl>
@@ -91,17 +92,19 @@ const { blocks, lang } = Astro.props;
           <div class="tk-row">
             <span class="tk-label">{zh ? '問題' : 'Problem'}</span>
             <div class="tk-body">
-              {bk.who && <span class="tk-who">{bk.who.map((r) => <span class={`role role-${r}`}>{roleName(r)}</span>)}{bk.who && <span class="tk-who-note">{bk.raised ? (zh ? '提出' : 'raised it') : (zh ? '遇到' : 'affected')}</span>}</span>}
+              {bk.who && <span class="tk-who">{bk.who.map((r) => <span class={`role role-${r}`}>{roleName(r)}</span>)}<span class="tk-who-note">{bk.raised ? (zh ? '提出' : 'raised it') : (zh ? '遇到' : 'affected')}</span></span>}
+              {bk.quote && bk.quoteIn !== 'cause' && quoteBox}
               <p>{bk.problem[lang]}</p>
             </div>
           </div>
-          <div class="tk-row">
-            <span class="tk-label">{zh ? '判斷' : 'Judgment'}</span>
+          {(bk.cause || bk.think) && <div class="tk-row">
+            <span class="tk-label">{bk.cause ? (zh ? '原因' : 'Cause') : (zh ? '判斷' : 'Judgment')}</span>
             <div class="tk-body">
-              {bk.quote && <blockquote class="tk-quote"><span class={`role role-${bk.quoteBy ?? 'me'}`}>{bk.quoteLabel ? bk.quoteLabel[lang] : roleName(bk.quoteBy ?? 'me')}</span><span>{bk.quote[lang]}{bk.quoteNote && <small class="tk-quote-note">{bk.quoteNote[lang]}</small>}</span></blockquote>}
-              <p>{bk.think[lang]}</p>
+              {bk.quote && bk.quoteIn === 'cause' && quoteBox}
+              {bk.cause && <p>{bk.causeBy && <span class={`role role-${bk.causeBy} tk-cause-by`}>{roleName(bk.causeBy)}{zh ? ' 找到' : ' found'}</span>}{bk.cause[lang]}</p>}
+              {!bk.cause && bk.think && <p>{bk.think[lang]}</p>}
             </div>
-          </div>
+          </div>}
           <div class="tk-row">
             <span class="tk-label">{zh ? '做法' : 'Steps'}</span>
             <ol class="tk-steps">{bk.steps.map((st) => <li><span class={`role role-${st.by}`}>{roleName(st.by)}</span><span>{st.text[lang]}</span></li>)}</ol>

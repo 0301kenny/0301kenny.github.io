@@ -22,7 +22,9 @@ export type Block =
   | { t: 'guard'; items: [T, string, T][] }
   | { t: 'flow'; items: T[] }
   /** 階段任務：遇到的問題 → 怎麼想 → 怎麼解 → 成果 */
-  | { t: 'task'; no: string; title: T; problem: T; think: T; solve?: T; result: T; todo?: boolean;
+  | { t: 'task'; no: string; title: T; problem: T; think?: T; solve?: T; result: T; todo?: boolean;
+      /** 原因：誰找到的（causeBy）、一句話說明；quoteIn 決定原話放在問題列或原因列 */
+      cause?: T; causeBy?: Role; quoteIn?: 'problem' | 'cause';
       /** 新版任務卡：誰遇到問題、我的原話、每一步由誰做、數字前後對照 */
       who?: Role[]; quote?: T;
       /** 問題類型標籤（例如 UI 問題）；raised 表示是「提出」而不是「遇到」；quoteNote 補充原話的來源 */

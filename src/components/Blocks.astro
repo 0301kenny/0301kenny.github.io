@@ -5,6 +5,10 @@ import { ui, asset, type Lang } from '../i18n';
 import { imageSizes } from '../data/imageSizes';
 import type { Block, Role } from '../data/cases';
 
+const rtypeLabel = {
+  default: { 'zh-tw': '成果', en: 'Result' }, decision: { 'zh-tw': '決策', en: 'Decision' }, finding: { 'zh-tw': '發現', en: 'Finding' },
+  delivery: { 'zh-tw': '交付', en: 'Delivered' }, test: { 'zh-tw': '測驗結果', en: 'Test result' },
+} as const;
 const roleLabel: Record<Role, { 'zh-tw': string; en: string }> = {
   me: { 'zh-tw': '我', en: 'Me' }, ai: { 'zh-tw': 'AI', en: 'AI' }, codex: { 'zh-tw': 'Codex', en: 'Codex' }, code: { 'zh-tw': '系統', en: 'System' },
   advisor: { 'zh-tw': '顧問', en: 'Advisor' }, guest: { 'zh-tw': '客人', en: 'Guest' }, team: { 'zh-tw': '團隊', en: 'Team' }, eng: { 'zh-tw': '工程師', en: 'Engineer' },
@@ -102,8 +106,8 @@ const { blocks, lang } = Astro.props;
             <span class="tk-label">{zh ? '做法' : 'Steps'}</span>
             <ol class="tk-steps">{bk.steps.map((st) => <li><span class={`role role-${st.by}`}>{roleName(st.by)}</span><span>{st.text[lang]}</span></li>)}</ol>
           </div>
-          <div class="tk-row res">
-            <span class="tk-label">{zh ? '成果' : 'Result'}</span>
+          <div class={`tk-row res${bk.rtype === 'finding' ? ' finding' : ''}`}>
+            <span class="tk-label">{rtypeLabel[bk.rtype ?? 'default'][lang]}</span>
             <div class="tk-body">
               {bk.metrics && <div class="tk-metrics">{bk.metrics.map((m) => <div class="metric"><small>{m.label[lang]}</small><b>{m.before && <><span class="before">{m.before}</span><i class="arr" aria-hidden="true">→</i></>}<span class="after">{m.after}</span>{m.unit && <span class="unit">{m.unit[lang]}</span>}</b></div>)}</div>}
               <p>{bk.result[lang]}{bk.todo && <Todo lang={lang} />}</p>

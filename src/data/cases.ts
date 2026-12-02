@@ -28,7 +28,9 @@ export type Block =
       /** 問題類型標籤（例如 UI 問題）；raised 表示是「提出」而不是「遇到」；quoteNote 補充原話的來源 */
       kind?: T; raised?: boolean; quoteNote?: T;
       /** 原話是誰說的（預設是我）；quoteLabel 可覆寫標籤文字，例如「真人顧問」 */
-      quoteBy?: Role; quoteLabel?: T; steps?: { by: Role; text: T }[]; metrics?: { label: T; before?: string; after: string; unit?: T }[] }
+      quoteBy?: Role; quoteLabel?: T;
+      /** 最後一列的名稱：決策、發現、交付、測驗結果（預設「成果」） */
+      rtype?: 'decision' | 'finding' | 'delivery' | 'test'; steps?: { by: Role; text: T }[]; metrics?: { label: T; before?: string; after: string; unit?: T }[] }
   | { t: 'list'; items: T[]; ordered?: boolean }
   | { t: 'diagram'; kind: DiagramKind; caption: T }
   | { t: 'versions'; items: [string | T, T][] }

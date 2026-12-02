@@ -247,3 +247,5 @@
   .task-v2 .task-no { display: flex; align-items: center; gap: 8px; }
   .task-no .kind { font-size: 12px; }
   .tk-metrics .unit { font-size: 14px; color: var(--ink-2); margin-left: -2px; }
+  .task-v2 .res.finding .tk-label { color: var(--ink-2); }
+  .task-v2 .tk-row { grid-template-columns: 4.5em 1fr; }

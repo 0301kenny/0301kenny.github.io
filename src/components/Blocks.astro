@@ -82,19 +82,19 @@ const { blocks, lang } = Astro.props;
       );
       return (
         <div class="task task-v2">
-          <span class="task-no">{zh ? `任務 ${bk.no}` : `Task ${bk.no}`}</span>
+          <span class="task-no">{zh ? `任務 ${bk.no}` : `Task ${bk.no}`}{bk.kind && <span class="kind">{bk.kind[lang]}</span>}</span>
           <h4>{phrases(bk.title[lang]).map((ph) => <span class="ph">{ph}</span>)}</h4>
           <div class="tk-row">
             <span class="tk-label">{zh ? '問題' : 'Problem'}</span>
             <div class="tk-body">
-              {bk.who && <span class="tk-who">{bk.who.map((r) => <span class={`role role-${r}`}>{roleName(r)}</span>)}<span class="tk-who-note">{zh ? '遇到' : 'affected'}</span></span>}
+              {bk.who && <span class="tk-who">{bk.who.map((r) => <span class={`role role-${r}`}>{roleName(r)}</span>)}{bk.who && <span class="tk-who-note">{bk.raised ? (zh ? '提出' : 'raised it') : (zh ? '遇到' : 'affected')}</span>}</span>}
               <p>{bk.problem[lang]}</p>
             </div>
           </div>
           <div class="tk-row">
             <span class="tk-label">{zh ? '判斷' : 'Judgment'}</span>
             <div class="tk-body">
-              {bk.quote && <blockquote class="tk-quote"><span class="role role-me">{roleName('me')}</span>{bk.quote[lang]}</blockquote>}
+              {bk.quote && <blockquote class="tk-quote"><span class={`role role-${bk.quoteBy ?? 'me'}`}>{bk.quoteLabel ? bk.quoteLabel[lang] : roleName(bk.quoteBy ?? 'me')}</span><span>{bk.quote[lang]}{bk.quoteNote && <small class="tk-quote-note">{bk.quoteNote[lang]}</small>}</span></blockquote>}
               <p>{bk.think[lang]}</p>
             </div>
           </div>
@@ -105,7 +105,7 @@ const { blocks, lang } = Astro.props;
           <div class="tk-row res">
             <span class="tk-label">{zh ? '成果' : 'Result'}</span>
             <div class="tk-body">
-              {bk.metrics && <div class="tk-metrics">{bk.metrics.map((m) => <div class="metric"><small>{m.label[lang]}</small><b>{m.before && <><span class="before">{m.before}</span><i class="arr" aria-hidden="true">→</i></>}<span class="after">{m.after}</span></b></div>)}</div>}
+              {bk.metrics && <div class="tk-metrics">{bk.metrics.map((m) => <div class="metric"><small>{m.label[lang]}</small><b>{m.before && <><span class="before">{m.before}</span><i class="arr" aria-hidden="true">→</i></>}<span class="after">{m.after}</span>{m.unit && <span class="unit">{m.unit[lang]}</span>}</b></div>)}</div>}
               <p>{bk.result[lang]}{bk.todo && <Todo lang={lang} />}</p>
             </div>
           </div>

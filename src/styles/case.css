@@ -144,7 +144,12 @@
   .issues { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
   .issues div { background: var(--surface); border-radius: 12px; padding: 14px 16px; }
   .issues b { display: block; font-size: 28px; font-weight: 300; }
-  .issues span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+  .issues > div > span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+  .issues b .u { font-size: .7em; margin-left: .04em; }
+  .issues b .u.sp { margin-left: .12em; }
+  .issues b .pre { font-size: .7em; margin-right: .06em; }
+  .issues b .up { position: relative; top: -.22em; }
+  .issues b .sep { font-size: .75em; color: var(--ink-3); margin: 0 .2em; }
 
   .pager { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; }
   .pager a { padding: 32px 24px; text-decoration: none; }
@@ -236,3 +241,9 @@
   /* 前後對照的箭頭：和數字分色、字級較小 */
   b .arr { display: inline-block; font-size: .5em; font-style: normal; color: var(--accent, #2F64A8); margin: 0 .35em; vertical-align: .35em; font-weight: 500; }
   .tk-metrics .arr { font-size: 13px; font-style: normal; font-weight: 600; color: var(--accent); margin: 0 2px; }
+  .task-no .kind { font-size: 13px; line-height: 1; padding: 3px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; }
+  .tk-quote-note { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+  .role-advisor, .role-guest, .role-team, .role-eng { background: #fff; border: 1px solid var(--line); color: var(--ink); padding: 3px 8px; }
+  .task-v2 .task-no { display: flex; align-items: center; gap: 8px; }
+  .task-no .kind { font-size: 12px; }
+  .tk-metrics .unit { font-size: 14px; color: var(--ink-2); margin-left: -2px; }

@@ -1,5 +1,5 @@
 // Case 07：WOTA AI 旅遊顧問。內容依 reference/案例7_AI旅遊顧問_內容草稿v3_合併版_2026-12-02.md。
-// 英文為翻譯草稿，待用翻譯 skill 審過。標 todo 的任務，數字還沒對回原始文件（原檔在公司電腦）。
+// 英文為翻譯草稿，待用翻譯 skill 審過。階段 9 的數字還沒對回原始文件，清單見該段上方的註解。
 import type { T } from '../i18n';
 import type { Block, Case, Role } from './cases';
 const step = (by: Role, zh: string, en: string) => ({ by, text: b(zh, en) });
@@ -7,6 +7,12 @@ const step = (by: Role, zh: string, en: string) => ({ by, text: b(zh, en) });
 const b = (zh: string, en: string): T => ({ 'zh-tw': zh, en });
 const shot = (zh: string, en: string) => b(`WOTA AI 顧問工作台實際畫面 · ${zh}`, `WOTA AI advisor workbench screenshot · ${en}`);
 
+// 任務卡的問題類型標籤
+const K = {
+  strategy: b('策略問題', 'Strategy'), data: b('資料問題', 'Data'), testing: b('測試問題', 'Testing'), integration: b('串接問題', 'Integration'),
+  ui: b('UI 問題', 'UI'), flow: b('流程問題', 'Flow'), safety: b('安全問題', 'Safety'), rules: b('規則問題', 'Rules'),
+  architecture: b('架構問題', 'Architecture'), privacy: b('個資問題', 'Privacy'),
+};
 type TaskIn = Omit<Extract<Block, { t: 'task' }>, 't'>;
 const task = (x: TaskIn): Block => ({ t: 'task', ...x });
 const more = (n: number, blocks: Block[]): Block => ({
@@ -64,7 +70,7 @@ export const conciergeCase: Case = {
           [b('4 流程', '4 Flow'), b('AI「不智能、死板、常卡住」', 'AI felt "unintelligent, rigid, often stuck"'), b('修好了，但整體做法對嗎？', 'Fixed, but is the overall design right?')],
           [b('5 做法', '5 Design'), b('一個被當成事實的結論其實是錯的', 'A conclusion treated as fact was wrong'), b('測試都通過，親自用卻還是不對', 'Tests passed, but it still felt wrong')],
           [b('6 考題', '6 Testing'), b('「通過」不等於好', '"Passing" didn\'t mean good'), b('規則越補越僵：規則能防止出錯，但疊太多，AI 就只會照表填寫。要分清楚哪些限制一定要留，哪些可以交給 AI 判斷。', 'More rules, more rigid. Rules prevent mistakes, but too many turn AI into a form-filler. Know which limits must stay and which AI can judge.')],
-          [b('7 回到根本', '7 Back to basics'), b('問題出在規則，還是整體做法？', 'Is it the rules or the overall design?'), b('要更多真實資料，但有個資', 'More real data needed, but it has personal data')],
+          [b('7 第一性原理', '7 First principles'), b('用第一性原理重想：問題出在規則，還是整體做法？', 'Rethinking from first principles: the rules, or the overall design?'), b('要更多真實資料，但有個資', 'More real data needed, but it has personal data')],
           [b('8 資料', '8 Data'), b('真實對話怎麼安全地拿來用', 'How to use real conversations safely'), b('資料有了，客人在問什麼？', 'Now, what are guests actually asking?')],
           [b('9 知識', '9 Knowledge'), b('客人常問的事，AI 一半以上沒資料', 'AI lacks answers to over half of common questions'), b('知識要由業務確認後才接進 AI', 'Knowledge goes in only after the business confirms it')],
         ] },
@@ -75,7 +81,7 @@ export const conciergeCase: Case = {
       title: b('AI 要站在哪裡，由誰來做', 'Where AI should sit, and who should build it'),
       blocks: [
         task({ no: '1-1', title: b('把三條各自發展的 AI 構想收斂成一條', 'Merging three separate AI ideas into one'),
-          who: ['team'],
+          who: ['team'], kind: K.strategy,
           problem: b('公司同時有三個 AI 構想在各自進行：幫顧問的助理、直接服務客人的管家、幫顧問寫回覆的工具。', 'Three AI ideas were moving separately: an assistant for advisors, a concierge for guests, and a reply-writing tool.'),
           think: b('讓 AI 直接回客人，答錯的代價最高；國外做得成功的，多半是 AI 在真人顧問背後幫忙。', 'Letting AI answer guests directly costs the most when it’s wrong; the successful cases mostly put AI behind human advisors.'),
           steps: [
@@ -87,7 +93,7 @@ export const conciergeCase: Case = {
           result: b('目標從「AI 能回答多少」，變成「顧問能不能更快、更放心地回覆」。', 'The goal shifted from “how much AI can answer” to “can advisors reply faster and with confidence.”') }),
         more(1, [
           task({ no: '1-2', title: b('改變開發分工，但保留工程把關', 'Changing who builds, while keeping engineering safeguards'),
-            who: ['team'],
+            who: ['team'], kind: K.strategy,
             problem: b('團隊原本的專案文件，和先前定好的決定有衝突，也漏了不少開發時會遇到的問題。', 'The team’s project document clashed with earlier decisions and missed several problems development would hit.'),
             quote: b('「想法及資訊傳遞最直接，不用再經過層層傳遞、並且有誤解的疑慮。」', '“Ideas travel most directly, without passing through layers where they can be misread.”'),
             think: b('由產品端直接帶著 AI 開發，溝通最直接；但正式上線的部分，仍要工程師把關。', 'Product building directly with AI keeps communication simple, but anything going live still needs engineers.'),
@@ -98,8 +104,8 @@ export const conciergeCase: Case = {
               step('eng', '把關帳號權限、公司系統串接、資安與上線', 'Guarded access, company system connections, security, and launch'),
             ],
             metrics: [
-              { label: b('文件裡的衝突（處）', 'Conflicts in the document'), after: '4' },
-              { label: b('文件沒想到的開發問題（個）', 'Problems it didn’t cover'), after: '7' },
+              { label: b('團隊文件和先前的決定，有幾處衝突？', 'How many conflicts with earlier decisions?'), after: '4', unit: b('處', 'conflicts') },
+              { label: b('文件沒考慮到的開發問題有幾個？', 'How many development problems did it miss?'), after: '7', unit: b('個', 'problems') },
             ],
             result: b('代價是：判斷和查證的責任，落在產品端身上。', 'The trade-off: judgment and fact-checking now sit with product.') }),
         ]),
@@ -117,7 +123,7 @@ export const conciergeCase: Case = {
       title: b('舊系統為什麼停在原型', 'Why the old system stalled as a prototype'),
       blocks: [
         task({ no: '2-1', title: b('先實測，不只看設定', 'Test it, don\'t just read the settings'),
-          who: ['me'],
+          who: ['me'], kind: K.data,
           problem: b('AI 只看了舊系統的設定畫面，就說「有 3 個功能可以直接拿來用」。', 'After only looking at the old system’s settings, AI said 3 features could be reused as-is.'),
           quote: b('「你會怎麼實測？」', '“How would you actually test it?”'),
           think: b('只看設定就下結論，沒有證據；要實際試過才算數。', 'A conclusion from settings alone has no evidence; it only counts after a real try.'),
@@ -128,14 +134,14 @@ export const conciergeCase: Case = {
             step('ai', '找出原因：舊資料庫的目錄壞了，所以找不到資料', 'Found why: the old knowledge bases’ index was broken, so nothing could be found'),
           ],
           metrics: [
-            { label: b('可以直接用的舊功能（AI 猜的 → 實際試過）', 'Old features usable as-is (AI’s guess → actual test)'), before: '3', after: '0' },
-            { label: b('找得到答案的舊資料庫（共 35 個）', 'Old knowledge bases that found answers (of 35)'), after: '0' },
+            { label: b('有幾個舊功能可以直接用？（AI 猜的 → 實際試過）', 'How many old features were usable as-is? (AI’s guess → actual test)'), before: '3', after: '0', unit: b('個', 'features') },
+            { label: b('35 個舊資料庫裡，找得到答案的有幾個？', 'Of 35 old knowledge bases, how many found answers?'), after: '0', unit: b('個', 'worked') },
           ],
           result: b('舊資料庫要請工程師修好，才能再用。', 'The old knowledge bases need an engineer to repair them before reuse.') }),
         { t: 'figure', pair: true, src: ['img/case7/retrieval-fail.webp', 'img/case7/retrieval-ok.webp'], alt: b('左：舊資料庫測試時跳出錯誤；右：複製到自己的空間後，同一題找得到 2 筆答案', 'Left: the old knowledge base shows an error; right: after copying it, the same question finds 2 answers'), caption: b('Dify 實際畫面 · 左：舊資料庫找不到答案（目錄壞了）；右：複製一份後找得到', 'Dify screenshots · left: the old knowledge base finds nothing (broken index); right: a copy works') },
         more(1, [
           task({ no: '2-2', title: b('不動別人的東西，也能做出可用的版本', 'A working version without touching anyone else\'s work'),
-            who: ['me'],
+            who: ['me'], kind: K.data,
             problem: b('舊資料庫找不到答案，又不能去改別人的東西。', 'The old knowledge bases found nothing, and other people’s work couldn’t be changed.'),
             think: b('先證明：資料本身是好的，壞的只是目錄。', 'Prove first that the content is fine and only the index is broken.'),
             steps: [
@@ -144,8 +150,8 @@ export const conciergeCase: Case = {
               step('ai', '用 29 題測試', 'Tested it with 29 questions'),
             ],
             metrics: [
-              { label: b('答對的題數（共 29 題）', 'Questions answered correctly (of 29)'), after: '22' },
-              { label: b('亂承諾客人（次）', 'False promises to guests'), after: '0' },
+              { label: b('29 題裡，答對幾題？', 'Of 29 questions, how many were right?'), after: '22', unit: b('題', 'right') },
+              { label: b('亂承諾客人幾次？', 'How many false promises to guests?'), after: '0', unit: b('次', 'times') },
             ],
             result: b('資料裡沒有的問題，一律交給顧問，不亂答。', 'Anything not in the data went to an advisor instead of a guess.') }),
         ]),
@@ -156,7 +162,7 @@ export const conciergeCase: Case = {
       title: b('沒有正式環境，也要能測真實互動', 'Testing real interaction without a production environment'),
       blocks: [
         task({ no: '3-2', title: b('自建平台能不能接上真的 LINE', 'Can our own platform connect to real LINE?'),
-          who: ['me'],
+          who: ['me'], kind: K.integration,
           problem: b('假客人測不出真實情況。', 'A pretend guest can’t show what really happens.'),
           quote: b('「自建的客服平台，能串接 WOTA LINE 官方與客人的對話過程嗎？」', '“Can our own support platform connect to WOTA’s LINE conversations with guests?”'),
           think: b('先確認做得到，也要確認花費：LINE 回覆客人免費，主動發訊息要付費。', 'Check it works, then the cost: on LINE, replying is free but sending first is paid.'),
@@ -167,14 +173,14 @@ export const conciergeCase: Case = {
             step('ai', '標出正式上線前一定要改的地方', 'Marked everything that must change before going live'),
           ],
           metrics: [
-            { label: b('文字、照片、檔案雙向傳送', 'Text, photos, files both ways'), after: '✓' },
-            { label: b('上線前必改的地方（處）', 'Things to fix before launch'), after: '10' },
+            { label: b('文字、照片、檔案能雙向傳送嗎？', 'Can text, photos, and files go both ways?'), after: '✓' },
+            { label: b('標出幾處上線前必改的地方？', 'How many must-fix-before-launch notes?'), after: '10', unit: b('處', 'notes') },
           ],
           result: b('LINE 後台的計數，和平台的紀錄對得上。', 'LINE’s own counts matched the platform’s records.') }),
         { t: 'figure', src: ['img/case7/line-real.webp'], alt: b('工作台收到真的 LINE 訊息，每則顧問訊息標出是免費回覆還是付費發送', 'The workbench receiving real LINE messages, each marked as a free reply or a paid message'), caption: shot('接上 LINE 測試帳號 · 每則送出都標明是免費回覆還是付費發送 · 測試帳號名稱已遮蔽', 'connected to a LINE test account · every sent message marked free reply or paid message · test account name hidden') },
         more(2, [
           task({ no: '3-1', title: b('做一個可以扮演客人的測試平台', 'A test platform where I can play the guest'),
-            who: ['me'],
+            who: ['me'], kind: K.testing,
             problem: b('AI 寫的回覆要放進顧問平常的工作流程，才看得出好不好用，但公司沒有可以測試的地方。', 'AI drafts only show their value inside an advisor’s real workflow, and there was nowhere to test.'),
             think: b('沿用之前設計好的畫面，只做測試需要的部分。', 'Reuse the screens I had already designed, building only what testing needs.'),
             steps: [
@@ -185,7 +191,7 @@ export const conciergeCase: Case = {
             ],
             result: b('3 天完成，可以自己扮演客人來回測試。', 'Done in 3 days; I could play the guest and test back and forth.') }),
           task({ no: '3-3', title: b('同事以為遠端工作台是釣魚網站', 'Colleagues mistook the remote workbench for phishing'),
-            who: ['team'],
+            who: ['team'], kind: K.ui,
             problem: b('同事從遠端打開工作台，先看到一個英文警告頁，不敢點進去；登入後也沒辦法登出、換帳號。', 'Colleagues opening the workbench remotely hit an English warning page and hesitated; they also couldn’t log out or switch accounts.'),
             quote: b('「讓遠端同事以為是釣魚網站。」', '“Remote colleagues thought it was a phishing site.”'),
             think: b('先改自己能控制的部分：登入畫面和小工具的安全；換主機的事之後再評估。', 'Fix what I control first, the login screen and add-on security; consider new hosting later.'),
@@ -196,7 +202,7 @@ export const conciergeCase: Case = {
               step('me', '親自從頭到尾試一遍再放行', 'Tried it end to end myself before approving'),
             ],
             metrics: [
-              { label: b('沒登入時被擋下的功能（共 11 個）', 'Features blocked without login (of 11)'), after: '100%' },
+              { label: b('11 個功能裡，沒登入時擋下幾個？', 'Of 11 features, how many are blocked without login?'), after: '11', unit: b('個', 'blocked') },
             ],
             result: b('小工具可以安心發給同事使用。', 'The add-on is safe to share with colleagues.') }),
           { t: 'figure', src: ['img/case7/tunnel-warning.webp'], alt: b('免費分享通道的英文警告頁', 'The free tunnel\'s English warning page'), caption: b('免費分享通道的英文警告頁，讓同事以為是釣魚網站 · 分享網址已遮蔽', 'The free tunnel\'s English warning page, which colleagues took for phishing · share URL masked') },
@@ -208,7 +214,7 @@ export const conciergeCase: Case = {
       title: b('AI「不智能、死板、常卡住」', 'AI that felt "unintelligent, rigid, and often stuck"'),
       blocks: [
         task({ no: '4-2', title: b('讓 AI 記得客人說過的話', 'Making AI remember what the guest said'),
-          who: ['guest', 'advisor'],
+          who: ['guest', 'advisor'], kind: K.flow,
           problem: b('客人說過的日期、人數，AI 下一句又問一次；價格也可能是 AI 自己寫的。', 'AI asked again for dates and guest counts already given, and could make up prices itself.'),
           think: b('容易出錯的事交給系統記，不交給 AI 猜。', 'Let the system remember the error-prone things instead of letting AI guess.'),
           steps: [
@@ -220,15 +226,15 @@ export const conciergeCase: Case = {
             step('code', '送出前檢查：每句話都要有資料出處', 'Checks before sending: every sentence needs a source'),
           ],
           metrics: [
-            { label: b('測試對話通過的比例', 'Share of test conversations passing'), before: '38%', after: '100%' },
-            { label: b('重問客人說過的事（次，共 54 句）', 'Times AI re-asked what the guest said (of 54 messages)'), before: '14', after: '0' },
-            { label: b('該回答、追問還是交給顧問，判斷對的比例', 'Share of right calls: answer, ask, or hand off'), before: '50%', after: '100%' },
+            { label: b('測試對話有多少比例通過？', 'What share of test conversations passed?'), before: '38%', after: '100%' },
+            { label: b('54 句回覆裡，重問客人說過的事幾次？', 'In 54 replies, how often did AI re-ask what the guest said?'), before: '14', after: '0', unit: b('次', 'times') },
+            { label: b('該回答、追問還是交給顧問，判斷對的比例是多少？', 'How often was the answer / ask / hand-off call right?'), before: '50%', after: '100%' },
           ],
           result: b('限制：這些考題是團隊自己出的，可能把效果算得太好，所以下一步改用真實客人的問題來考。', 'Limit: we wrote these tests ourselves and they may flatter the result, so next we tested with real guest questions.') }),
         { t: 'figure', src: ['img/case7/four-cards.webp'], alt: b('改版前的工作台：一次產生 4 張建議回覆，各自標出把握度', 'The earlier workbench: four suggested replies at once, each with a confidence score'), caption: shot('改版前：一次給 4 張建議回覆，各標把握度；改版後只給一份回覆，需要時再附其他寫法（見頁首主圖） · 假資料', 'before: four suggested replies, each with a confidence score; after: one reply, with alternatives only when useful (see the top image) · fake data') },
         more(1, [
           task({ no: '4-1', title: b('先準備固定考題，再動手改', 'A fixed test before changing anything'),
-            who: ['me'],
+            who: ['me'], kind: K.testing,
             problem: b('自己測試後，覺得 AI 很死板。', 'After testing it myself, the AI felt stiff.'),
             quote: b('「感覺 agent 非常的不智能，很死板，常常卡住。」', '“The agent feels unintelligent, rigid, and often stuck.”'),
             think: b('只靠感覺，沒辦法比較改之前和改之後；要先變成每次都能重做的測驗。', 'A feeling can’t compare before and after; it has to become a test I can repeat every time.'),
@@ -238,8 +244,8 @@ export const conciergeCase: Case = {
               step('ai', '考第一版', 'Tested the first version'),
             ],
             metrics: [
-              { label: b('通過的測試對話（共 8 段）', 'Test conversations passing (of 8)'), after: '3' },
-              { label: b('重問客人說過的事（次，共 54 句）', 'Times AI re-asked what the guest said (of 54 messages)'), after: '14' },
+              { label: b('第一版：8 段測試對話裡，通過幾段？', 'First version: of 8 test conversations, how many passed?'), after: '3', unit: b('段', 'passed') },
+              { label: b('第一版：54 句回覆裡，重問客人說過的事幾次？', 'First version: in 54 replies, how often did AI re-ask what the guest said?'), after: '14', unit: b('次', 'times') },
             ],
             result: b('之後每次修改，都用同一套考題再考一次。', 'Every later change was tested again on the same set.') }),
         ]),
@@ -250,7 +256,7 @@ export const conciergeCase: Case = {
       title: b('一個被當成事實的結論其實是錯的', 'A conclusion everyone treated as fact turned out wrong'),
       blocks: [
         task({ no: '5-1', title: b('追問「為什麼」，推翻一個錯誤的結論', 'Asking “why” overturned a wrong conclusion'),
-          who: ['me'],
+          who: ['me'], kind: K.testing,
           problem: b('之前的測試說「從資料庫找答案的做法比較差」，所以改成把整份資料都交給 AI 讀，花費變成 5.6 倍。', 'An earlier test said looking answers up in the knowledge base worked worse, so we gave AI all the material instead, at 5.6 times the cost.'),
           quote: b('「還是不了解費用差那麼多的原因，以及品質下降的原因。」', '“I still don’t understand why the cost gap is so big, or why quality dropped.”'),
           think: b('花費差這麼多，「比較差」一定要有證據。', 'A cost gap that big needs proof that the cheaper way is really worse.'),
@@ -261,13 +267,13 @@ export const conciergeCase: Case = {
             step('me', '要求在相同條件下，重新公平比較兩種做法', 'Asked for a fair comparison under the same conditions'),
           ],
           metrics: [
-            { label: b('其實有找到答案的題數（共 10 題）', 'Questions where the answer was found (of 10)'), after: '9' },
-            { label: b('整份資料都讀，花費是找答案的幾倍', 'Cost of reading everything vs. looking up'), after: '4.5×' },
+            { label: b('10 題裡，其實有找到答案的有幾題？', 'Of 10 questions, how many actually had the answer found?'), after: '9', unit: b('題', 'found') },
+            { label: b('整份資料都讀，花費是查資料庫的幾倍？', 'Reading everything costs how many times more than looking it up?'), after: '4.5', unit: b('倍', 'times') },
           ],
           result: b('錯在那次測試同時改了兩件事。公平比較後，兩種做法的品質差不多，舊做法便宜很多。', 'That test had changed two things at once. Compared fairly, both performed about the same, and the lookup was far cheaper.') }),
         more(3, [
           task({ no: '5-2', title: b('請另一個 AI 獨立挑毛病，再決定做法', 'A second AI finds faults before we decide'),
-            who: ['me'],
+            who: ['me'], kind: K.architecture,
             problem: b('一直在同一個思路裡討論，可能看不到自己的盲點。', 'We kept reasoning the same way and might miss our own blind spots.'),
             quote: b('「不要介入太多他的思考，使 Codex 保持獨立思考。」', '“Don’t steer its thinking; keep Codex independent.”'),
             think: b('請另一個 AI 只看事實，獨立挑毛病。', 'Have a second AI look only at the facts and find faults on its own.'),
@@ -278,11 +284,11 @@ export const conciergeCase: Case = {
               step('me', '定案：流程由我們自己的系統管，原本的平台只負責寫字', 'Decided: our own system runs the flow; the old platform only writes text'),
             ],
             metrics: [
-              { label: b('Codex 找到、確認屬實的問題（個）', 'Issues Codex found and we confirmed'), after: '6' },
+              { label: b('Codex 找到的問題，確認屬實的有幾個？', 'How many issues found by Codex were confirmed?'), after: '6', unit: b('個', 'confirmed') },
             ],
             result: b('問題都修好後，才定下做法。', 'The approach was settled only after the problems were fixed.') }),
           task({ no: '5-3', title: b('工作台上的兩個安全漏洞', 'Two safety gaps on the workbench'),
-            who: ['advisor'],
+            who: ['advisor'], kind: K.safety,
             problem: b('畫面上有個切換鈕，不小心按到就會改掉設定；讓 AI 自動回客人，也只要按一下。', 'A switch could change settings if bumped, and AI auto-reply turned on with a single click.'),
             quote: b('「這個開啟或關閉時都要有 2 次確認。」', '“Turning this on or off should both need a second confirmation.”'),
             think: b('最怕顧問一個手滑，就讓 AI 自己回了客人。', 'The biggest fear: one slip and AI replies to a guest on its own.'),
@@ -294,7 +300,7 @@ export const conciergeCase: Case = {
             result: b('三項保護都加進試用版。', 'All three safeguards went into the trial version.') }),
           { t: 'figure', src: ['img/case7/new-message.webp'], alt: b('送出舊建議時跳出「客人又傳了新訊息」，可選先看新訊息或照樣送出', 'Sending an old draft triggers "the guest sent a new message," with options to read it first or send anyway'), caption: shot('送出前發現客人又傳了新訊息 · 假資料，測試帳號名稱已遮蔽', 'a new guest message caught before sending · fake data; test account name hidden') },
           task({ no: '5-4', title: b('追問規則從哪裡來', 'Asking where a rule came from'),
-            who: ['me'],
+            who: ['me'], kind: K.rules,
             problem: b('考題裡有一題規定「全部都要交給顧問」，和其他題互相矛盾。', 'One test said “always hand off to an advisor,” contradicting other tests.'),
             quote: b('「這是哪裡的規則？誰創建？」', '“Where is this rule from? Who made it?”'),
             think: b('公司的規則要由人決定，不能由出考題的 AI 自己定。', 'Company rules must be decided by people, not by the AI writing the tests.'),
@@ -304,7 +310,7 @@ export const conciergeCase: Case = {
               step('me', '把及格標準改成「不亂編就算過」', 'Changed the pass bar to “doesn’t make things up”'),
             ],
             metrics: [
-              { label: b('答對的題數（共 39 題）', 'Questions answered correctly (of 39)'), before: '28', after: '33' },
+              { label: b('39 題裡，答對幾題？', 'Of 39 questions, how many were right?'), before: '28', after: '33', unit: b('題', 'right') },
             ],
             result: b('考題不再同時獎勵兩個互相矛盾的答案。', 'The tests no longer reward two contradictory answers.') }),
         ]),
@@ -315,7 +321,7 @@ export const conciergeCase: Case = {
       title: b('「通過」不等於好', '"Passing" didn\'t mean good'),
       blocks: [
         task({ no: '6-3', title: b('先定好資料規則，再用真實客人的問題測驗', 'Data rules first, then tests from real guest questions'),
-          who: ['me'],
+          who: ['me'], kind: K.testing,
           problem: b('AI 自己出的考題都說「通過」，自己用起來卻還是怪怪的。', 'Tests the AI wrote itself all said “pass,” yet it still felt off in real use.'),
           quote: b('「你說通過的結果都不同？為什麼會這樣？」', '“The results differ from what you called passing. Why?”'),
           think: b('考題要換成真實客人問過的問題；但裡面有個資，要先定好使用規則。', 'The tests must use real guest questions, but those contain personal data, so rules come first.'),
@@ -326,17 +332,17 @@ export const conciergeCase: Case = {
             step('ai', '考第一次', 'Ran the first test'),
           ],
           metrics: [
-            { label: b('真實考題（題）', 'Real test questions'), after: '370' },
-            { label: b('回答裡有找不到出處的內容', 'Answers with unsourced content'), after: '53%' },
-            { label: b('顧問回覆平均字數', 'Advisor replies, average characters'), after: '51' }, { label: b('AI 回覆平均字數', 'AI replies, average characters'), after: '90' },
+            { label: b('真實客人的考題有幾題？', 'How many test questions came from real guests?'), after: '370', unit: b('題', 'questions') },
+            { label: b('AI 的回答裡，有多少比例找不到出處？', 'What share of AI answers had unsourced content?'), after: '53%' },
+            { label: b('顧問回覆，平均幾個字？', 'Advisor replies: how long on average?'), after: '51', unit: b('字', 'characters') }, { label: b('AI 回覆，平均幾個字？', 'AI replies: how long on average?'), after: '90', unit: b('字', 'characters') },
           ],
           result: b('對照：用 AI 自己出的題目考，只有約 1 成會被抓到沒有出處。', 'By comparison, only about 1 in 10 answers on AI-written tests lacked a source.') }),
         { t: 'figure', src: ['img/case7/replay-viewer.webp'], alt: b('測驗結果頁：左邊是每一次測驗，右邊一句一句顯示 AI 的回覆和檢查結果', 'Test results page: each test run on the left, every AI reply and its checks on the right'), caption: shot('測驗結果頁 · 每次重考都能一句一句檢查', 'test results page · every rerun can be checked reply by reply') },
         more(3, [
           task({ no: '6-1', title: b('顧問會誤以為提醒文字會一起送出', 'Advisors might think the reminders get sent too'),
-            who: ['advisor'],
-            problem: b('資料出處和提醒寫在回覆框裡，顧問會以為這些字也會一起傳給客人。', 'Sources and reminders sat inside the reply box, so advisors assumed they would be sent too.'),
-            quote: b('「顧問會以為選草稿後送出會連帶一起送出。」', '“Advisors will think these get sent along with the draft.”'),
+            who: ['advisor'], raised: true, kind: K.ui,
+            problem: b('試用的真人顧問反映：資料出處和提醒寫在回覆框裡，看起來像是會一起傳給客人。', 'An advisor trying it out pointed out that sources and reminders sat inside the reply box, so they looked like part of the message.'),
+            quote: b('「顧問會以為選草稿後送出會連帶一起送出。」', '“Advisors will think these get sent along with the draft they pick.”'), quoteBy: 'advisor', quoteLabel: b('真人顧問', 'Advisor'),
             think: b('先把兩種擺法都做出來比較，再決定。', 'Mock up both layouts and compare before deciding.'),
             steps: [
               step('ai', '做出兩種擺法', 'Mocked up two layouts'),
@@ -347,7 +353,7 @@ export const conciergeCase: Case = {
             result: b('顧問一眼就分得出：哪些是給客人的，哪些是給自己看的。', 'Advisors can tell at a glance what’s for the guest and what’s just for them.') }),
           { t: 'figure', src: ['img/case7/member-check.webp'], alt: b('工作台：會員號碼只有 5 碼，上方提醒顧問確認，建議回覆已請客人再確認一次', 'Workbench: the member number has only 5 digits; a reminder above, and the reply asks the guest to double-check'), caption: shot('提醒列和回覆框分開 · 號碼格式不對時，建議回覆請客人再確認 · 假資料', 'reminders kept apart from the reply box · when a number looks wrong, the reply asks the guest to check · fake data') },
           task({ no: '6-2', title: b('從一段測試對話找「反人類」的根本原因', 'Finding the root cause of replies that felt inhuman'),
-            who: ['guest'],
+            who: ['guest'], kind: K.flow,
             problem: b('AI 把客人的會員號碼照抄一遍；客人更正後，AI 又把整段話重講一次。', 'AI repeated the guest’s member number back, then rewrote the whole reply after a correction.'),
             quote: b('「為什麼會有這樣反人類、反一般通訊對話習慣的做法？」', '“Why does it behave so unlike how people actually message?”'),
             think: b('先找出根本原因，不急著一個一個補。', 'Find the root cause before patching one symptom at a time.'),
@@ -359,7 +365,7 @@ export const conciergeCase: Case = {
             ],
             result: b('號碼格式不對時，改成請客人再確認一次。', 'When a number looks wrong, it now asks the guest to double-check.') }),
           task({ no: '6-4', title: b('要交給顧問的事是一張待辦，不是對話的結束', 'Handing off is a to-do, not the end of the chat'),
-            who: ['guest', 'advisor'],
+            who: ['guest', 'advisor'], kind: K.flow,
             problem: b('一遇到要交給顧問的事，AI 就整段停住，連能回答的問題也不答。', 'Once something needed an advisor, AI stopped entirely, even on questions it could answer.'),
             quote: b('「AI 能回答的就回答，只是要把轉交的問題另外紀錄下來。」', '“Let AI answer what it can, and log the handoff items separately.”'),
             think: b('分清楚：哪些限制是防止出錯、要留下；哪些只是讓流程卡住、要改。', 'Separate limits that prevent mistakes from limits that just get in the way.'),
@@ -370,8 +376,8 @@ export const conciergeCase: Case = {
               step('ai', '沒把握的話，改成「確認後回覆您」', 'Turns guesses into “we’ll confirm and get back to you”'),
             ],
             metrics: [
-              { label: b('送出的回覆裡有猜測', 'Sent replies containing guesses'), before: '58%', after: '0%' },
-              { label: b('一則回覆通常幾個字', 'Typical characters per reply'), before: '65', after: '34' },
+              { label: b('送出的回覆裡，有多少比例含猜測？', 'What share of sent replies contained guesses?'), before: '58%', after: '0%' },
+              { label: b('一則回覆通常幾個字？', 'How long is a typical reply?'), before: '65', after: '34', unit: b('字', 'characters') },
             ],
             result: b('還有兩件事沒改善：重複追問，以及漏答客人的問題。', 'Two issues remained: repeated questions and missed guest questions.') }),
           { t: 'figure', src: ['img/case7/handoff-list.webp'], alt: b('右邊的「待顧問處理（2）」清單；AI 先算出感恩節是哪天，再確認要住幾晚', 'The “advisor to-do (2)” list on the right; AI works out the Thanksgiving date, then confirms the nights'), caption: shot('待顧問處理清單 · AI 能答的先答，要顧問處理的記成待辦 · 假資料', 'advisor to-do list · AI answers what it can and logs the rest · fake data') },
@@ -379,14 +385,20 @@ export const conciergeCase: Case = {
       ],
     },
     {
-      id: 'first-principles', caps: ['pm', 'fe'], tags: ['PM', 'FE'], toc: b('7 回到根本', '7 Back to basics'),
-      title: b('問題出在規則，還是整體做法', 'Is it the rules, or the overall design?'),
+      id: 'first-principles', caps: ['pm', 'fe'], tags: ['PM', 'FE'], toc: b('7 第一性原理', '7 First principles'),
+      title: b('用第一性原理重想：問題出在規則，還是整體做法', 'Rethinking from first principles: the rules, or the overall design?'),
       blocks: [
-        task({ no: '7-2', title: b('用比較測驗，找出卡住的真正原因', 'A side-by-side test to find what was really holding it back'),
-          who: ['me'],
+        { t: 'h3', text: b('第一性原理：回好一則訊息，最基本需要什麼', 'First principles: what does answering one message well actually need?') },
+        { t: 'table', head: [b('基本要素', 'What it needs'), b('原本的做法', 'Old design'), b('新做法', 'New design')], rows: [
+          [b('看得到完整對話', 'The whole conversation'), b('AI 每次只看到切開的一小段', 'AI saw only a cut-out slice each time'), b('AI 看完整段對話再回覆', 'AI reads the whole conversation before replying')],
+          [b('有事實、能自己查', 'Facts it can look up'), b('缺資料也缺查詢工具，只好用規則擋', 'Missing facts and tools, so rules filled the gaps'), b('AI 可以自己查價格、酒店資料和會員規則', 'AI can look up prices, hotel details, and membership rules itself')],
+          [b('在對的地方把關', 'Checks in the right place'), b('每一步都設關卡，出錯就再加一條', 'Checks at every step, plus a new rule after each mistake'), b('只在送出前檢查一次', 'One check, right before sending')],
+        ], note: b('依 2026 年 11 月 26 日的架構檢討整理；新做法再用下面的比較測驗驗證。', 'From the design review on 26 November 2026; the new design was then checked with the test below.') },
+        task({ no: '7-2', title: b('用第一性原理拆回基本問題，再用比較測驗驗證', 'Back to first principles, then a side-by-side test to check'),
+          who: ['me'], kind: K.architecture,
           problem: b('改了很多輪，品質還是卡住。', 'After many rounds of changes, quality was still stuck.'),
           quote: b('「是什麼限制了 AI 顧問的產出？為什麼還要經過這些節點？」', '“What is limiting the AI advisor? Why go through all these steps?”'),
-          think: b('卡住的原因在整體做法：AI 每次只看到一小段對話，出錯就再加一條規則，越補越僵。', 'The real cause was the overall design: AI saw only a slice of the conversation, and each mistake added another rule.'),
+          think: b('用第一性原理，不再問「下一條規則要怎麼補」，而是拆回最基本的問題：顧問要回好一則訊息，到底需要什麼？拆開來比對後（見上表），發現原本的做法缺了其中三樣，只能一直靠補規則撐著。', 'Using first principles, I stopped asking “which rule do we patch next?” and went back to the basic question: what does an advisor actually need to answer one message well? Broken down (see the table above), the old design lacked three of those things and relied on more and more rules to compensate.'),
           steps: [
             step('me', '設計比較：原本的做法 vs. 讓較強的 AI 看完整段對話，並可以自己查價格和酒店資料', 'Designed a comparison: the current way vs. a stronger AI that reads the whole conversation and can look up prices and hotels'),
             step('ai', '再加一組：同樣做法，換成較便宜的 AI', 'Added a third group: same design, cheaper AI'),
@@ -395,15 +407,15 @@ export const conciergeCase: Case = {
             step('ai', '第一次新做法反而變差，查出是送出前的檢查連「謝謝」都改掉，修好後重考', 'The new design first did worse; the final check was rewriting even thank-yous. Fixed and retested'),
           ],
           metrics: [
-            { label: b('重複追問（次）', 'Repeated questions'), before: '9', after: '3' },
-            { label: b('評分（滿分 20）', 'Score (out of 20)'), before: '12.6', after: '17.4' },
+            { label: b('15 段對話裡，重複追問幾次？', 'In 15 conversations, how many repeated questions?'), before: '9', after: '3', unit: b('次', 'times') },
+            { label: b('評分是多少？（滿分 20）', 'What was the score? (out of 20)'), before: '12.6', after: '17.4', unit: b('分', 'points') },
           ],
           result: b('連較便宜的 AI 也有 15.9 分，代表進步主要來自做法改變。限制：題目少，評分者也是 AI。', 'Even the cheaper AI scored 15.9, so the gain came from the new design. Limits: few conversations, and an AI did the scoring.') }),
         { t: 'figure', src: ['img/case7/side-by-side.webp'], alt: b('並排比較：原本做法、較強的 AI、較便宜的 AI，對同一句話的回覆', 'Side by side: the original design, a stronger AI, and a cheaper AI answering the same message'), caption: shot('三組並排比較，有問題的格子標紅', 'three groups side by side, problems in red') },
         { t: 'callout', title: b('這些數字的限制', 'Limits of these numbers'), text: b('只有 15 段、91 句對話，評分者也是 AI；同樣的回覆評兩次會有落差，所以只看同一次評分裡的差距。這些測驗都在我的電腦上進行，不代表正式上線後的成效。', 'Only 15 conversations and 91 messages, scored by an AI; repeat scoring shifts a little, so only gaps within one round count. All tests ran on my own computer and don’t reflect live results.') },
         more(1, [
           task({ no: '7-1', title: b('「沒有出處」不等於「錯誤」', '"No source" is not the same as "wrong"'),
-            who: ['me'],
+            who: ['me'], kind: K.testing,
             problem: b('檢查舊版 AI 時，AI 把「找不到出處」的回答，直接說成「亂編」。', 'Reviewing the old AI, our AI called any unsourced answer “made up.”'),
             quote: b('「你怎麼知道他是亂編？」', '“How do you know it’s made up?”'),
             think: b('說它錯之前，要先查證。', 'Check before calling something wrong.'),
@@ -421,7 +433,7 @@ export const conciergeCase: Case = {
       title: b('讓真實對話可以安全地拿來用', 'Making real conversations safe to use'),
       blocks: [
         task({ no: '8-1', title: b('遮個資，不能只靠固定規則', 'Hiding personal data takes more than fixed rules'),
-          who: ['guest'],
+          who: ['guest'], kind: K.privacy,
           problem: b('2,734 段客服對話裡有很多個資；用固定規則遮，連酒店品牌、地名都被當成人名遮掉。', '2,734 support chats held personal data, and fixed rules hid hotel brands and place names as if they were people.'),
           quote: b('「你讀內容，好好的處理，機械式的還是會有問題。」', '“Read the content and handle it properly; anything mechanical will still go wrong.”'),
           think: b('每一段都要真的讀過，不能只靠規則。', 'Every conversation has to actually be read, not just run through rules.'),
@@ -433,18 +445,25 @@ export const conciergeCase: Case = {
             step('me', '抽查後才放行', 'Spot-checked before approving'),
           ],
           metrics: [
-            { label: b('標準答案裡要遮的個資，遮到的比例', 'Share of answer-key items hidden'), after: '100%' },
-            { label: b('處理完成、可以使用的對話（段）', 'Chats ready to use'), after: '2,730' },
+            { label: b('標準答案裡要遮的個資，遮到多少？', 'How much of the answer key’s personal data was hidden?'), after: '100%' },
+            { label: b('處理完成、可以使用的對話有幾段？', 'How many chats were ready to use?'), after: '2,730', unit: b('段', 'chats') },
           ],
           result: b('第二次抽查通過。', 'The second spot check passed.') }),
       ],
     },
+    // 【待核】階段 9（任務 9-1～9-4）的數字只在 2026-12-01 工作日誌看到，原始文件在公司電腦，發布前要對回原檔：
+    //   9-1：8 大類 27 小類、重新分類 100 段一致 87%
+    //   9-2：365 條候選、查證正確 117／錯誤 18／沒出處 230、199 條中完整涵蓋 43 條
+    //   9-3：知識卡草稿 121 張
+    //   9-4：分類一致 93%、酒店／城市／人數約 50%
+    //   原檔：research/intercom/analysis/客人問題分佈報告-2026-11-30.md、FAQ候選-待Kerry確認-2026-12-01.md、
+    //         research/intercom/kb-draft-2026-12-01/、開發計劃/核心欄位試抽報告-v1-2026-12-01.md
     {
       id: 'knowledge', caps: ['pm'], tags: ['PM'], toc: b('9 知識', '9 Knowledge'),
       title: b('客人到底在問什麼，AI 手上有沒有答案', 'What guests really ask, and whether AI has the answers'),
       blocks: [
-        task({ no: '9-2', todo: true, title: b('客人常問的事，AI 有一半以上沒資料', 'AI lacks answers to over half of what guests often ask'),
-          who: ['guest'],
+        task({ no: '9-2', title: b('客人常問的事，AI 有一半以上沒資料', 'AI lacks answers to over half of what guests often ask'),
+          who: ['guest'], kind: K.data,
           problem: b('客人常問的事，AI 手上到底有沒有答案？', 'For what guests often ask, does AI actually have the answers?'),
           think: b('找不到出處，不代表錯，只標「沒出處」。', 'No source doesn’t mean wrong; it’s just marked “no source.”'),
           steps: [
@@ -453,15 +472,15 @@ export const conciergeCase: Case = {
             step('ai', '拿官網、團隊整理的問答一條一條對照', 'Checked each against the website and the team’s Q&A'),
           ],
           metrics: [
-            { label: b('查證是對的（條）', 'Checked and right'), after: '117' },
-            { label: b('查證是錯的（條）', 'Checked and wrong'), after: '18' },
-            { label: b('找不到出處（條）', 'No source'), after: '230' },
-            { label: b('AI 現有資料能完整回答（共 199 條）', 'Fully answerable today (of 199)'), after: '43' },
+            { label: b('查證後是對的，有幾條？', 'How many checked out as right?'), after: '117', unit: b('條', 'items') },
+            { label: b('查證後是錯的，有幾條？', 'How many checked out as wrong?'), after: '18', unit: b('條', 'items') },
+            { label: b('找不到出處的有幾條？', 'How many had no source?'), after: '230', unit: b('條', 'items') },
+            { label: b('199 條裡，AI 現有資料能完整回答幾條？', 'Of 199, how many can AI fully answer today?'), after: '43', unit: b('條', 'answerable') },
           ],
           result: b('客人常問的事，一半以上 AI 手上沒有資料。', 'For over half of common questions, AI has nothing to go on.') }),
         more(3, [
-          task({ no: '9-1', todo: true, title: b('先看清楚客人在問什麼', 'First, see what guests are asking'),
-            who: ['me'],
+          task({ no: '9-1', title: b('先看清楚客人在問什麼', 'First, see what guests are asking'),
+            who: ['me'], kind: K.data,
             problem: b('不知道客人最常問什麼，就不知道該先補哪些資料。', 'Without knowing what guests ask most, we couldn’t tell which knowledge to add first.'),
             think: b('讓 AI 分類，但要抽查分得準不準。', 'Let AI sort them, but check how accurate it is.'),
             steps: [
@@ -471,12 +490,12 @@ export const conciergeCase: Case = {
               step('ai', '另外重新分類 100 段來比對', 'Re-sorted 100 chats separately to compare'),
             ],
             metrics: [
-              { label: b('分類（8 大類，共幾個小類）', 'Categories (8 groups, number of types)'), after: '27' },
-              { label: b('兩次分類結果一樣的比例', 'Share matching on re-sort'), after: '87%' },
+              { label: b('分成幾個小類？（8 大類之下）', 'How many types? (under 8 groups)'), after: '27', unit: b('類', 'types') },
+              { label: b('重新分類 100 段，結果一樣的比例是多少？', 'Re-sorting 100 chats, what share matched?'), after: '87%' },
             ],
             result: b('完成「客人都在問什麼」的分佈圖。', 'A full picture of what guests ask.') }),
-          task({ no: '9-3', todo: true, title: b('知識由誰說了算', 'Who decides what\'s true'),
-            who: ['advisor'],
+          task({ no: '9-3', title: b('知識由誰說了算', 'Who decides what\'s true'),
+            who: ['advisor'], kind: K.data,
             problem: b('不同時期，顧問給客人的說法不一樣，例如會員禮遇能不能疊加。', 'Advisors told guests different things over time, such as whether member perks can be combined.'),
             quote: b('「幾千段對話只整理出這麼少的知識嗎？」', '“Thousands of conversations, and this is all the knowledge we got?”'),
             think: b('兩個 AI 各自整理再比對；說法互相矛盾時，不能由 AI 決定答案。', 'Two AIs work separately and compare; when answers conflict, AI doesn’t get to decide.'),
@@ -487,11 +506,11 @@ export const conciergeCase: Case = {
               step('team', '業務負責人確認答案', 'The business owner confirms the answers'),
             ],
             metrics: [
-              { label: b('知識卡草稿（張）', 'Draft knowledge cards'), after: '121' },
+              { label: b('整理出幾張知識卡草稿？', 'How many draft knowledge cards?'), after: '121', unit: b('張', 'cards') },
             ],
             result: b('業務負責人確認之前，不給 AI 使用。', 'AI won’t use any of it until the business owner confirms it.') }),
-          task({ no: '9-4', todo: true, title: b('讓對話紀錄長期可用', 'Making conversation records useful long term'),
-            who: ['me'],
+          task({ no: '9-4', title: b('讓對話紀錄長期可用', 'Making conversation records useful long term'),
+            who: ['me'], kind: K.data,
             problem: b('每次分析都要從頭讀對話，資料用一次就丟掉。', 'Every analysis started from zero, and the data was used once and thrown away.'),
             think: b('以「客人的一個需求」為單位存起來；顧問的服務品質只看整體，不針對個人。', 'Save each guest request as one record; look at service quality as a whole, never person by person.'),
             steps: [
@@ -501,8 +520,8 @@ export const conciergeCase: Case = {
               step('codex', '另外獨立整理同樣 50 段', 'Filled in the same 50 independently'),
             ],
             metrics: [
-              { label: b('分類一樣', 'Same category'), after: '93%' },
-              { label: b('酒店、城市、人數一樣', 'Same hotel, city, party size'), after: '≈50%' },
+              { label: b('兩個 AI 分類一樣的比例？', 'How often did the two AIs agree on category?'), after: '93%' },
+              { label: b('酒店、城市、人數填得一樣的比例？', 'How often did they agree on hotel, city, and party size?'), after: '≈50%' },
             ],
             result: b('對不起來的項目，是說明沒寫清楚，不是 AI 看錯。', 'Where they disagreed, the instructions were unclear; the AIs didn’t misread.') }),
         ]),

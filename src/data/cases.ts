@@ -24,7 +24,11 @@ export type Block =
   /** 階段任務：遇到的問題 → 怎麼想 → 怎麼解 → 成果 */
   | { t: 'task'; no: string; title: T; problem: T; think: T; solve?: T; result: T; todo?: boolean;
       /** 新版任務卡：誰遇到問題、我的原話、每一步由誰做、數字前後對照 */
-      who?: Role[]; quote?: T; steps?: { by: Role; text: T }[]; metrics?: { label: T; before?: string; after: string }[] }
+      who?: Role[]; quote?: T;
+      /** 問題類型標籤（例如 UI 問題）；raised 表示是「提出」而不是「遇到」；quoteNote 補充原話的來源 */
+      kind?: T; raised?: boolean; quoteNote?: T;
+      /** 原話是誰說的（預設是我）；quoteLabel 可覆寫標籤文字，例如「真人顧問」 */
+      quoteBy?: Role; quoteLabel?: T; steps?: { by: Role; text: T }[]; metrics?: { label: T; before?: string; after: string; unit?: T }[] }
   | { t: 'list'; items: T[]; ordered?: boolean }
   | { t: 'diagram'; kind: DiagramKind; caption: T }
   | { t: 'versions'; items: [string | T, T][] }

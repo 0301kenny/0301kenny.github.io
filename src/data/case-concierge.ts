@@ -69,7 +69,7 @@ export const conciergeCase: Case = {
           [b('3 平台', '3 Platform'), b('沒有正式環境，怎麼測真實互動？', 'How to test real interaction without one?'), b('一測就發現 AI 很死板', 'Testing showed the AI was rigid')],
           [b('4 流程', '4 Flow'), b('AI「不智能、死板、常卡住」', 'AI felt "unintelligent, rigid, often stuck"'), b('修好了，但整體做法對嗎？', 'Fixed, but is the overall design right?')],
           [b('5 做法', '5 Design'), b('一個被當成事實的結論其實是錯的', 'A conclusion treated as fact was wrong'), b('測試都通過，親自用卻還是不對', 'Tests passed, but it still felt wrong')],
-          [b('6 考題', '6 Testing'), b('「通過」不等於好', '"Passing" didn\'t mean good'), b('規則越補越僵：規則能防止出錯，但疊太多，AI 就只會照表填寫。要分清楚哪些限制一定要留，哪些可以交給 AI 判斷。', 'More rules, more rigid. Rules prevent mistakes, but too many turn AI into a form-filler. Know which limits must stay and which AI can judge.')],
+          [b('6 考題', '6 Testing'), b('「通過」不等於好', '"Passing" didn\'t mean good'), b('規則越補越僵，有兩項改不動', 'More rules, more rigid; two problems wouldn’t budge')],
           [b('7 第一性原理', '7 First principles'), b('用第一性原理重想：問題出在規則，還是整體做法？', 'Rethinking from first principles: the rules, or the overall design?'), b('要更多真實資料，但有個資', 'More real data needed, but it has personal data')],
           [b('8 資料', '8 Data'), b('真實對話怎麼安全地拿來用', 'How to use real conversations safely'), b('資料有了，客人在問什麼？', 'Now, what are guests actually asking?')],
           [b('9 知識', '9 Knowledge'), b('客人常問的事，AI 一半以上沒資料', 'AI lacks answers to over half of common questions'), b('知識要由業務確認後才接進 AI', 'Knowledge goes in only after the business confirms it')],
@@ -439,7 +439,7 @@ export const conciergeCase: Case = {
           think: b('每一段都要真的讀過，不能只靠規則。', 'Every conversation has to actually be read, not just run through rules.'),
           steps: [
             step('code', '原始對話只放在本機的加密檔裡', 'Kept the original chats in an encrypted file on my computer'),
-            step('ai', '先人工標好 50 段當標準答案', 'Marked 50 chats by hand as the answer key'),
+            step('ai', '先標好 50 段當標準答案，沒把握的地方問我', 'Marked 50 chats as the answer key, asking me when unsure'),
             step('ai', '分 16 批，一段一段讀完全部對話', 'Read every chat, in 16 batches'),
             step('ai', '每段列出要修正的地方', 'Listed corrections for each chat'),
             step('me', '抽查後才放行', 'Spot-checked before approving'),
@@ -516,7 +516,7 @@ export const conciergeCase: Case = {
             steps: [
               step('me', '換幾個角度，修正資料要怎麼存', 'Revised how the data is stored, from several angles'),
               step('ai', '訂出每筆資料要記哪些項目', 'Decided what each record should capture'),
-              step('ai', '用一個 AI 整理 50 段', 'Had one AI fill in 50 chats'),
+              step('ai', '整理 50 段對話', 'Filled in 50 chats'),
               step('codex', '另外獨立整理同樣 50 段', 'Filled in the same 50 independently'),
             ],
             metrics: [

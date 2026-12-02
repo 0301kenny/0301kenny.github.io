@@ -29,8 +29,8 @@ export const conciergeCase: Case = {
   title: b('WOTA AI 旅遊顧問：\n用真實對話，量出 AI 該怎麼幫顧問回覆', 'WOTA AI travel advisor:\nusing real conversations to measure how AI should help advisors reply'),
   cardTitle: b('WOTA AI 旅遊顧問：幫 LINE 顧問先寫好回覆，並用真實客人的問題測驗', 'WOTA AI travel advisor: drafting LINE replies for advisors, tested on real guest questions'),
   lead: b(
-    '客人透過 LINE 詢問訂房、禮遇和各種旅遊服務，AI 先幫顧問寫好回覆，顧問確認後再送出。我沒有憑感覺調整 AI，而是先拿真實的客服對話做成考題，再一步一步找出 AI 回不好的原因：從定位、畫面、對話方式、資料處理，一路改到整體做法。',
-    'Guests ask about bookings, perks, and travel services on LINE. AI drafts a reply first, and the advisor checks it before it goes out. Instead of tweaking the AI by feel, I turned real support conversations into tests, then worked step by step to find why the AI answered badly: from positioning and screens to how it converses, how data is handled, and finally the overall design.',
+    '面對訂房、禮遇、接送等各種 LINE 詢問，AI 先替 WOTA 顧問擬好回覆，再由顧問確認送出。透過固定考題和真實客人問題反覆測試，重新設計 AI 看對話、找資料和寫回覆的方式；在測驗中，含猜測的回覆從 58% 降到 0%，重問客人說過的事也從 14 次降到 0 次。',
+    'Whether guests ask on LINE about bookings, perks, or transfers, AI drafts a reply for the WOTA advisor, who checks it before it goes out. Through repeated testing with a fixed test set and real guest questions, I redesigned how AI reads the conversation, finds information, and writes replies. In testing, replies with guesses fell from 58% to 0%, and re-asking what guests had already said dropped from 14 times to 0.',
   ),
   chips: ['Product Design', 'AI Product', 'LLM Evaluation', 'Privacy'],
   meta: [

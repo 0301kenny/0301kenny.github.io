@@ -11,6 +11,11 @@ export function phrases(text: string): string[] {
       out.push(buf);
       buf = '';
     }
+    // 標點不要落在行首：剛切完一段時遇到標點，黏回上一段
+    if (!buf && out.length && '，、：；。'.includes(ch)) {
+      out[out.length - 1] += ch;
+      continue;
+    }
     buf += ch;
     if ('，、：；。」'.includes(ch)) {
       out.push(buf);

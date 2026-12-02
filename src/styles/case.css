@@ -45,8 +45,8 @@
   .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 40px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .meta dt { font-size: 13px; color: var(--ink-3); }
   .meta dd { margin: 6px 0 0; font-size: 14px; font-weight: 500; line-height: 1.6; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-  .kpis b { display: block; font-size: 34px; font-weight: 300; line-height: 1.2; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .kpis b { display: block; font-size: 34px; font-weight: 300; line-height: 1.2; overflow-wrap: anywhere; }
   .kpis span { font-size: 13px; color: var(--ink-3); }
   /* 大數字的 % 與斜線縮小，數字本身是重點 */
   .kpis b .u, .stat b .u { font-size: .7em; margin-left: .04em; color: inherit; }
@@ -93,6 +93,39 @@
   .decision .q { font-size: 13px; color: var(--ink-3); }
   .decision .a { font-weight: 500; margin: 4px 0 6px; }
   .decision p { margin: 0; font-size: 16px; }
+  .task { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin: 16px 0; }
+  .task .task-no { font-size: 13px; color: var(--ink-3); }
+  .task h4 { font-size: 18px; font-weight: 500; margin: 2px 0 14px; text-wrap: balance; }
+  .task dl { margin: 0; display: grid; gap: 10px; }
+  .task dl div { display: grid; grid-template-columns: 6em 1fr; gap: 16px; }
+  .task dt { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--ink-3); padding-top: 3px; }
+  .task dd { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+  .task .res dt { color: var(--accent); }
+  .task .res dd { color: var(--ink); }
+  @media (max-width: 600px) { .task { padding: 18px; } .task dl div { grid-template-columns: 1fr; gap: 2px; } }
+  .task-v2 .tk-row { display: grid; grid-template-columns: 4em 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .task-v2 .tk-label { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--ink-3); padding-top: 3px; }
+  .task-v2 .res .tk-label { color: var(--accent); }
+  .task-v2 .tk-body p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+  .task-v2 .res .tk-body p { color: var(--ink); }
+  .role { display: inline-flex; align-items: center; flex: none; font-size: 13px; line-height: 1; padding: 4px 9px; border-radius: 999px; background: var(--surface); color: var(--ink-2); white-space: nowrap; }
+  .role-me { background: var(--accent); color: #fff; }
+  .role-ai, .role-codex { background: var(--accent-soft); color: var(--accent); }
+  .role-code { background: var(--surface-2); color: var(--ink); }
+  .tk-who { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .tk-who-note { font-size: 13px; color: var(--ink-3); }
+  .tk-quote { margin: 0 0 8px; padding: 10px 14px; background: var(--surface); border-radius: 10px; font-size: 16px; line-height: 1.7; color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
+  .tk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+  .tk-steps li { position: relative; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; align-items: baseline; padding: 6px 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .tk-steps li + li::before { content: ""; position: absolute; left: 1.2em; top: -6px; height: 10px; border-left: 1px dashed var(--line); }
+  .tk-steps .role { justify-self: start; }
+  .tk-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .tk-metrics .metric { background: var(--surface); border-radius: 10px; padding: 10px 14px; min-width: 150px; }
+  .tk-metrics small { display: block; font-size: 13px; color: var(--ink-3); margin-bottom: 2px; }
+  .tk-metrics b { font-size: 20px; font-weight: 300; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .tk-metrics .before { color: var(--ink-3); }
+  .tk-metrics .after { color: var(--ink); font-weight: 500; }
+  @media (max-width: 600px) { .task-v2 .tk-row { grid-template-columns: 1fr; gap: 6px; } }
   .fig { margin: 24px 0; }
   .fig .frame { background: var(--surface); border-radius: var(--radius); padding: 16px; }
   .fig .frame:not(.pair):not(.phone-fig) img { display: block; width: 100%; height: auto; }
@@ -200,3 +233,6 @@
   .kpis .kpi:nth-child(2):hover .kpi-tip, .kpis .kpi:nth-child(2):focus .kpi-tip { transform: translate(-50%, 0); }
   .kpi:focus-visible .kpi-label { color: var(--ink); }
   @media (max-width: 600px) { .kpis .kpi-tip { width: min(280px, calc(100vw - 32px)); } }
+  /* 前後對照的箭頭：和數字分色、字級較小 */
+  b .arr { display: inline-block; font-size: .5em; font-style: normal; color: var(--accent, #2F64A8); margin: 0 .35em; vertical-align: .35em; font-weight: 500; }
+  .tk-metrics .arr { font-size: 13px; font-style: normal; font-weight: 600; color: var(--accent); margin: 0 2px; }

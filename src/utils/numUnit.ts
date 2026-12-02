@@ -17,7 +17,7 @@ function part(p: string, lang: Lang): string {
 
 export function unitHtml(value: Val, lang: Lang): string {
   return esc(valText(value, lang))
-    .split(/\s*\/\s*/)
-    .map((p) => part(p, lang))
-    .join('<span class="sep">/</span>');
+    .split(/\s*→\s*/)
+    .map((side) => side.split(/\s*\/\s*/).map((p) => part(p, lang)).join('<span class="sep">/</span>'))
+    .join('<span class="arr" aria-hidden="true">→</span>');
 }

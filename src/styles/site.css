@@ -160,8 +160,8 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
   .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
   .chip.gold { background: var(--gold-soft); color: var(--gold); font-weight: 600; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
-  .kpis b { display: block; font-family: var(--serif); font-size: 24px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+  .kpis b { display: block; font-family: var(--serif); font-size: 24px; overflow-wrap: anywhere; }
   .kpis span { font-size: 13px; color: var(--ink-3); }
   /* 大數字的 % 與斜線縮小，數字本身是重點 */
   .kpis b .u, .stat b .u { font-size: .7em; margin-left: .04em; color: inherit; }
@@ -288,3 +288,5 @@
   @keyframes thumb-in { from { opacity: 0; margin-bottom: -6px; } to { opacity: 1; margin-bottom: 0; } }
   @media (hover: hover) { .early a:hover .thumb, .early a:focus-visible .thumb { display: block; } }
   @media (max-width: 600px) { .early a { white-space: normal; } .early-label { display: block; } }
+  /* 前後對照的箭頭：和數字分色、字級較小 */
+  b .arr, .tk-metrics .arr { display: inline-block; font-size: .5em; font-style: normal; color: var(--accent, #2F64A8); margin: 0 .35em; vertical-align: .35em; font-weight: 500; }

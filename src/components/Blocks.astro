@@ -3,9 +3,15 @@ import Todo from './Todo.astro';
 import Diagram from './Diagram.astro';
 import { ui, asset, type Lang } from '../i18n';
 import { imageSizes } from '../data/imageSizes';
-import type { Block } from '../data/cases';
+import type { Block, Role } from '../data/cases';
+
+const roleLabel: Record<Role, { 'zh-tw': string; en: string }> = {
+  me: { 'zh-tw': '我', en: 'Me' }, ai: { 'zh-tw': 'AI', en: 'AI' }, codex: { 'zh-tw': 'Codex', en: 'Codex' }, code: { 'zh-tw': '系統', en: 'System' },
+  advisor: { 'zh-tw': '顧問', en: 'Advisor' }, guest: { 'zh-tw': '客人', en: 'Guest' }, team: { 'zh-tw': '團隊', en: 'Team' }, eng: { 'zh-tw': '工程師', en: 'Engineer' },
+};
 import { phrases } from '../utils/phrases';
 import { valText } from '../variant';
+import { unitHtml } from '../utils/numUnit';
 
 interface Props { blocks: Block[]; lang: Lang }
 const { blocks, lang } = Astro.props;
@@ -46,7 +52,7 @@ const { blocks, lang } = Astro.props;
         </>
       );
     case 'stats':
-      return <div class="issues">{bk.items.map(([v, l]) => <div><b>{valText(v, lang)}</b><span>{l[lang]}</span></div>)}</div>;
+      return <div class="issues">{bk.items.map(([v, l]) => <div><b set:html={unitHtml(v, lang)} /><span>{l[lang]}</span></div>)}</div>;
     case 'guard':
       return <div class="guard">{bk.items.map(([title, code, desc]) => <div><b>{title[lang]}</b>{code && <code>{code}</code>}<br />{desc[lang]}</div>)}</div>;
     case 'diagram':
@@ -59,6 +65,53 @@ const { blocks, lang } = Astro.props;
       return <div class="flow">{bk.items.map((it, i) => <>{i > 0 && <i aria-hidden="true">→</i>}<span>{it[lang]}</span></>)}</div>;
     case 'versions':
       return <ol class="versions">{bk.items.map(([v, text]) => <li><b>{typeof v === 'string' ? v : v[lang]}</b>{text[lang]}</li>)}</ol>;
+    case 'task': {
+      const roleName = (r: Role) => roleLabel[r][lang];
+      const zh = lang === 'zh-tw';
+      if (!bk.steps) return (
+        <div class="task">
+          <span class="task-no">{zh ? `任務 ${bk.no}` : `Task ${bk.no}`}</span>
+          <h4>{phrases(bk.title[lang]).map((ph) => <span class="ph">{ph}</span>)}</h4>
+          <dl>
+            <div><dt>{zh ? '遇到的問題' : 'Problem'}</dt><dd>{bk.problem[lang]}</dd></div>
+            <div><dt>{zh ? '怎麼想' : 'Thinking'}</dt><dd>{bk.think[lang]}</dd></div>
+            <div><dt>{zh ? '怎麼解' : 'Approach'}</dt><dd>{bk.solve?.[lang]}</dd></div>
+            <div class="res"><dt>{zh ? '成果' : 'Result'}</dt><dd>{bk.result[lang]}{bk.todo && <Todo lang={lang} />}</dd></div>
+          </dl>
+        </div>
+      );
+      return (
+        <div class="task task-v2">
+          <span class="task-no">{zh ? `任務 ${bk.no}` : `Task ${bk.no}`}</span>
+          <h4>{phrases(bk.title[lang]).map((ph) => <span class="ph">{ph}</span>)}</h4>
+          <div class="tk-row">
+            <span class="tk-label">{zh ? '問題' : 'Problem'}</span>
+            <div class="tk-body">
+              {bk.who && <span class="tk-who">{bk.who.map((r) => <span class={`role role-${r}`}>{roleName(r)}</span>)}<span class="tk-who-note">{zh ? '遇到' : 'affected'}</span></span>}
+              <p>{bk.problem[lang]}</p>
+            </div>
+          </div>
+          <div class="tk-row">
+            <span class="tk-label">{zh ? '判斷' : 'Judgment'}</span>
+            <div class="tk-body">
+              {bk.quote && <blockquote class="tk-quote"><span class="role role-me">{roleName('me')}</span>{bk.quote[lang]}</blockquote>}
+              <p>{bk.think[lang]}</p>
+            </div>
+          </div>
+          <div class="tk-row">
+            <span class="tk-label">{zh ? '做法' : 'Steps'}</span>
+            <ol class="tk-steps">{bk.steps.map((st) => <li><span class={`role role-${st.by}`}>{roleName(st.by)}</span><span>{st.text[lang]}</span></li>)}</ol>
+          </div>
+          <div class="tk-row res">
+            <span class="tk-label">{zh ? '成果' : 'Result'}</span>
+            <div class="tk-body">
+              {bk.metrics && <div class="tk-metrics">{bk.metrics.map((m) => <div class="metric"><small>{m.label[lang]}</small><b>{m.before && <><span class="before">{m.before}</span><i class="arr" aria-hidden="true">→</i></>}<span class="after">{m.after}</span></b></div>)}</div>}
+              <p>{bk.result[lang]}{bk.todo && <Todo lang={lang} />}</p>
+            </div>
+          </div>
+        </div>
+      );
+    }
     case 'more':
       return (
         <details class="more-detail">

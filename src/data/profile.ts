@@ -44,8 +44,8 @@ export const sections = {
       en: 'To see how I turn complex rules into a spec, start with Case 02. The rest cover an internal tool, user research, and a personal project.',
     } as T,
     lead: {
-      'zh-tw': '兩個案例各代表一種能力：Case 01 是從規劃到上線的完整產品設計，Case 04 是用數據和使用者錄影找出訂單流失的原因。',
-      en: 'Two cases, two kinds of work: Case 01 covers product design from planning to launch, and Case 04 uses data and session recordings to find where bookings drop off.',
+      'zh-tw': '三個案例各代表一種能力：Case 01 是從規劃到上線的完整產品設計，Case 07 是用真實對話評測、一步步修正 AI 產品，Case 04 是用數據和使用者錄影找出訂單流失的原因。',
+      en: 'Three cases, three kinds of work: Case 01 covers product design from planning to launch, Case 07 improves an AI product step by step against real conversations, and Case 04 uses data and session recordings to find where bookings drop off.',
     } as T,
   },
   approach: {

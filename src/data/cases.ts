@@ -1,9 +1,13 @@
 import type { T } from '../i18n';
 import { LITE, liteDeep, type Val } from '../variant';
+import { conciergeCase } from './case-concierge';
 
 const b = (zh: string, en: string): T => ({ 'zh-tw': zh, en });
 
 export type Cap = 'pm' | 'ui' | 'fe';
+
+/** 任務卡上的角色：我、AI、Codex、程式、顧問、客人、團隊、工程師 */
+export type Role = 'me' | 'ai' | 'codex' | 'code' | 'advisor' | 'guest' | 'team' | 'eng';
 
 export type DiagramKind = 'channels' | 'rules' | 'funnel' | 'groups' | 'triad' | 'mentor' | 'bars' | 'memflow' | 'correction' | 'plan' | 'latency' | 'ia' | 'loop' | 'resume';
 
@@ -17,6 +21,10 @@ export type Block =
   | { t: 'stats'; items: [Val, T][] }
   | { t: 'guard'; items: [T, string, T][] }
   | { t: 'flow'; items: T[] }
+  /** 階段任務：遇到的問題 → 怎麼想 → 怎麼解 → 成果 */
+  | { t: 'task'; no: string; title: T; problem: T; think: T; solve?: T; result: T; todo?: boolean;
+      /** 新版任務卡：誰遇到問題、我的原話、每一步由誰做、數字前後對照 */
+      who?: Role[]; quote?: T; steps?: { by: Role; text: T }[]; metrics?: { label: T; before?: string; after: string }[] }
   | { t: 'list'; items: T[]; ordered?: boolean }
   | { t: 'diagram'; kind: DiagramKind; caption: T }
   | { t: 'versions'; items: [string | T, T][] }
@@ -863,6 +871,7 @@ const rawCases: Case[] = [
       },
     ],
   },
+  conciergeCase,
 ];
 
 /**
@@ -878,6 +887,7 @@ const FOLD: Record<string, [string, number][]> = {
   analytics: [['build', 1]],
   research: [['fieldwork', 0]],
   memory: [['build', 2], ['build', 3]],
+  concierge: [],
 };
 const detailsLabel = b('看細節與數據', 'Details and figures');
 const splitLabel = b('看 AI 與我的分工', 'How AI and I split the work');

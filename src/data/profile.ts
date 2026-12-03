@@ -11,8 +11,8 @@ export const profile = {
     en: ['Complex booking and loyalty rules,', 'made <em>easy to use</em>,', 'from requirements to launch.'],
   },
   heroLead: {
-    'zh-tw': '我有 8 年以上的產品設計經驗，在高端旅宿訂房平台負責官網與 LINE 訂房的需求規劃、介面設計與上線驗收。研究、規格和前端實作都用 AI 加快，方向與驗收由我決定。目前專注於開發「客服銷售 AI agent 助理」。',
-    en: 'Product designer with 8+ years of experience. At a luxury hotel booking platform, I own requirements, UI design, and launch QA for the website and LINE booking. I use AI to speed up research, specs, and frontend work, and I set the direction and sign off on the results. I’m currently focused on building an AI assistant (an AI agent) for customer service and sales.',
+    'zh-tw': '我有 8 年以上的產品設計經驗，在高端旅宿訂房平台負責官網與 LINE 訂房的需求規劃、介面設計與上線驗收，目前專注於開發「客服銷售 AI agent 助理」。研究、規格和前端實作都用 AI 加快，方向與驗收由我決定。',
+    en: 'Product designer with 8+ years of experience. At a luxury hotel booking platform, I own requirements, UI design, and launch QA for the website and LINE booking, and I’m currently focused on building an AI assistant (an AI agent) for customer service and sales. I use AI to speed up research, specs, and frontend work, and I set the direction and sign off on the results.',
   } as T,
   ctaWork: { 'zh-tw': '看代表作品 ↓', en: 'See selected work ↓' } as T,
   ctaResume: { 'zh-tw': '下載一頁履歷', en: 'Download resume' } as T,
@@ -66,6 +66,7 @@ export const sections = {
       en: 'As a design director and later a visual design director, I was responsible for brand identity, packaging, and print production. That work raised my standards for typography, color, and detail.',
     } as T,
     behance: { 'zh-tw': '在 Behance 看更多作品 ↗', en: 'More work on Behance ↗' } as T,
+    aboutLink: { 'zh-tw': '在「關於我」看完整的品牌與視覺經歷 →', en: 'See my full brand and visual design background →' } as T,
   },
   experience: {
     eyebrow: 'Experience',
@@ -79,8 +80,8 @@ export const sections = {
     eyebrow: 'Download',
     title: { 'zh-tw': '履歷與作品集', en: 'Resume and portfolio' } as T,
     lead: {
-      'zh-tw': '一頁履歷與 5 頁作品集摘要，方便面試前快速瀏覽，或轉給團隊一起看。',
-      en: 'A one-page resume and a five-page portfolio summary to skim before an interview or share with your team.',
+      'zh-tw': '一頁履歷與 6 頁作品集摘要，方便面試前快速瀏覽，或轉給團隊一起看。',
+      en: 'A one-page resume and a six-page portfolio summary to skim before an interview or share with your team.',
     } as T,
     contactTitle: { 'zh-tw': '一起聊聊產品？', en: "Let's talk product" } as T,
     pending: { 'zh-tw': '製作中', en: 'Coming soon' } as T,
@@ -88,11 +89,11 @@ export const sections = {
 };
 
 export const approach = [
-  { n: '01', title: 'Discover', role: 'Research', ai: { 'zh-tw': '擷取數據、整理錄影標註與統計', en: 'Pulls data, tags recordings, and runs counts' }, me: { 'zh-tw': '定義要回答的問題，看錄影推翻或修正結論', en: 'Defines the questions, and checks recordings to overturn or revise findings' } },
-  { n: '02', title: 'Define', role: 'PM', ai: { 'zh-tw': '整理規則、比對各版文件、產出 PRD 初稿', en: 'Organizes rules, diffs versions, and drafts the PRD' }, me: { 'zh-tw': '判斷規則衝突，決定以哪份為準和交付範圍', en: 'Resolves conflicts, and picks the source of truth and the scope' } },
-  { n: '03', title: 'Design', role: 'UI / UX', ai: { 'zh-tw': '比對新設計稿與現行畫面的差異', en: 'Diffs new designs against live screens' }, me: { 'zh-tw': '規劃資訊架構、流程與介面，建立共用元件', en: 'Shapes the IA, flows, and UI, and builds shared components' } },
-  { n: '04', title: 'Build', role: 'Frontend', ai: { 'zh-tw': '用 Claude Code 寫前端程式', en: 'Writes frontend code with Claude Code' }, me: { 'zh-tw': '審查程式與畫面，要求符合既有規範', en: 'Reviews code and screens against our standards' } },
-  { n: '05', title: 'Validate', role: 'QA', ai: { 'zh-tw': '整理測試案例和回報的問題', en: 'Compiles test cases and reported issues' }, me: { 'zh-tw': '實際操作驗收，決定優先順序與能否上線', en: 'Runs hands-on QA, sets priorities, and makes the go/no-go call' } },
+  { n: '01', title: 'Discover', role: 'Research', ai: { 'zh-tw': '擷取數據、整理錄影標註與統計', en: 'Pulls data, tags recordings, and runs counts' }, me: { 'zh-tw': '定義要回答的問題，看錄影推翻或修正結論', en: 'Defines the questions, and checks recordings to overturn or revise findings' }, ex: 'Case 04' },
+  { n: '02', title: 'Define', role: 'PM', ai: { 'zh-tw': '整理規則、比對各版文件、產出 PRD 初稿', en: 'Organizes rules, diffs versions, and drafts the PRD' }, me: { 'zh-tw': '判斷規則衝突，決定以哪份為準和交付範圍', en: 'Resolves conflicts, and picks the source of truth and the scope' }, ex: 'Case 02' },
+  { n: '03', title: 'Design', role: 'UI / UX', ai: { 'zh-tw': '比對新設計稿與現行畫面的差異', en: 'Diffs new designs against live screens' }, me: { 'zh-tw': '規劃資訊架構、流程與介面，建立共用元件', en: 'Shapes the IA, flows, and UI, and builds shared components' }, ex: 'Case 01' },
+  { n: '04', title: 'Build', role: 'Frontend', ai: { 'zh-tw': '依規格用 Claude Code 寫前端程式', en: 'Writes frontend code from the spec, using Claude Code' }, me: { 'zh-tw': '定義介面要怎麼運作，審查程式與畫面是否符合既有規範', en: 'Defines how the interface should behave, and reviews code and screens against our standards' }, ex: 'Case 03' },
+  { n: '05', title: 'Validate', role: 'QA', ai: { 'zh-tw': '整理測試案例和回報的問題', en: 'Compiles test cases and reported issues' }, me: { 'zh-tw': '實際操作驗收、複查 AI 的結論，決定優先順序與能否上線', en: 'Runs hands-on QA, double-checks what AI concludes, sets priorities, and makes the go/no-go call' }, ex: 'Case 01' },
 ] as const;
 
 export const legacy = [
@@ -184,8 +185,8 @@ export const workingWithMe = [
 export const downloads = [
   { ext: { 'zh-tw': 'PDF · 1 頁', en: 'PDF · 1 page' }, title: { 'zh-tw': '中文履歷', en: 'Resume (Chinese)' }, desc: { 'zh-tw': '產品設計經歷、代表成果與核心能力', en: 'Product design experience, key results, and core skills' }, file: 'files/KennyCheng_ProductDesigner_Resume_2026_zh.pdf', primary: true },
   { ext: { 'zh-tw': 'PDF · 1 頁', en: 'PDF · 1 page' }, title: { 'zh-tw': 'English Resume', en: 'English Resume' }, desc: { 'zh-tw': '英文版履歷', en: 'Product design experience, key results, and core skills' }, file: 'files/KennyCheng_ProductDesigner_Resume_2026_en.pdf' },
-  { ext: { 'zh-tw': 'PDF · 5 頁', en: 'PDF · 5 pages' }, title: { 'zh-tw': '英文作品集摘要', en: 'Portfolio summary' }, desc: { 'zh-tw': '作品集摘要的英文版', en: 'Key decisions and outcomes from four case studies, one page each' }, file: 'files/KennyCheng_Portfolio_Summary_2026_en.pdf' },
-  { ext: { 'zh-tw': 'PDF · 5 頁', en: 'PDF · 5 pages' }, title: { 'zh-tw': '作品集摘要', en: 'Portfolio summary (Chinese)' }, desc: { 'zh-tw': '四個案例的關鍵決策與成果，一案一頁', en: 'Key decisions and outcomes from four case studies, one page each' }, file: 'files/KennyCheng_Portfolio_Summary_2026_zh.pdf' },
+  { ext: { 'zh-tw': 'PDF · 6 頁', en: 'PDF · 6 pages' }, title: { 'zh-tw': '英文作品集摘要', en: 'Portfolio summary' }, desc: { 'zh-tw': '作品集摘要的英文版', en: 'Key decisions and outcomes from five case studies, one page each' }, file: 'files/KennyCheng_Portfolio_Summary_2026_en.pdf' },
+  { ext: { 'zh-tw': 'PDF · 6 頁', en: 'PDF · 6 pages' }, title: { 'zh-tw': '作品集摘要', en: 'Portfolio summary (Chinese)' }, desc: { 'zh-tw': '五個案例的關鍵決策與成果，一案一頁', en: 'Key decisions and outcomes from five case studies, one page each' }, file: 'files/KennyCheng_Portfolio_Summary_2026_zh.pdf' },
 ];
 
 // 隱藏數據版：換掉營運數據、作品集網址指向 /lite，下載區改用隱藏版 PDF

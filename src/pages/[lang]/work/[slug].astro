@@ -8,7 +8,7 @@ import { unitHtml } from '../../../utils/numUnit';
 import { imageSizes } from '../../../data/imageSizes';
 import '../../../styles/case.css';
 import { langs, ui, url, asset, type Lang } from '../../../i18n';
-import { cases, neighbors, capLabel, type Cap } from '../../../data/cases';
+import { cases, neighbors, capLabel, isFeatured, type Cap } from '../../../data/cases';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => cases.map((c) => ({ params: { lang, slug: c.slug } })));
@@ -23,13 +23,14 @@ const lines = c.title[lang].split('\n');
 ---
 <Base lang={lang} title={`${c.cardTitle[lang]} · Kenny Cheng`} description={c.lead[lang]} path={`work/${c.slug}`}>
   <div class="wrap">
-    <div class="crumb"><a href={`${url(lang)}#work`}>{ui.nav.work[lang]}</a> / Case {c.no}</div>
+    <div class="crumb"><a href={`${url(lang)}#work`}>{isFeatured(c.slug) ? ui.nav.work[lang] : ui.case.otherWork[lang]}</a> / Case {c.no}</div>
     <div class="summary">
       <div>
         <span class="eyebrow">{c.eyebrow}</span>
         <h1>{lines.map((l, i) => <>{i > 0 && <br />}{phrases(l).map((ph) => <span class="ph">{ph}</span>)}</>)}</h1>
         <p class="lead">{c.lead[lang]}</p>
         <dl class="meta">{c.meta.map(([k, v]) => <div><dt>{k[lang]}</dt><dd>{v[lang]}</dd></div>)}</dl>
+        {c.kpiNote && <p class="kpi-note">{c.kpiNote[lang]}</p>}
         <div class="kpis">{c.kpis.map(([v, l, tip], i) => tip ? (
           <div class="kpi has-tip" tabindex="0" aria-describedby={`kpi-tip-${i}`}><b set:html={unitHtml(v, lang)} /><span class="kpi-label">{words(l[lang]).map((w) => w === ' ' ? ' ' : <span class="wd">{w}</span>)}</span><span class="kpi-tip" role="tooltip" id={`kpi-tip-${i}`}>{tip[lang]}</span></div>
         ) : <div><b set:html={unitHtml(v, lang)} /><span>{words(l[lang]).map((w) => w === ' ' ? ' ' : <span class="wd">{w}</span>)}</span></div>)}</div>

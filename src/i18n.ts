@@ -41,6 +41,7 @@ export const ui = {
     prev: { 'zh-tw': '← 上一個案例', en: '← Previous case study' },
     next: { 'zh-tw': '下一個案例 →', en: 'Next case study →' },
     read: { 'zh-tw': '閱讀案例 →', en: 'Read the case study →' },
+    otherWork: { 'zh-tw': '更多作品', en: 'More work' },
     role: { 'zh-tw': '我的角色', en: 'My role' },
     aiDoes: { 'zh-tw': 'AI 負責', en: 'What AI did' },
     iDo: { 'zh-tw': '我負責', en: 'What I did' },

@@ -7,8 +7,8 @@ import Icon from '../../components/Icon.astro';
 import StepArt, { type StepArtName } from '../../components/StepArt.astro';
 import '../../styles/site.css';
 import { langs, ui, url, asset, type Lang } from '../../i18n';
-import { profile, sections as s, approach, legacy, timeline, downloads, impact } from '../../data/profile';
-import { cases } from '../../data/cases';
+import { profile, sections as s, approach, timeline, downloads, impact } from '../../data/profile';
+import { cases, FEATURED } from '../../data/cases';
 import { phrases, words } from '../../utils/phrases';
 import { unitHtml } from '../../utils/numUnit';
 import { imageSizes } from '../../data/imageSizes';
@@ -18,8 +18,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-// 代表作：Case 01、Case 07（AI agent 助理，ai-concierge 版本）、Case 04，其他案例放在「更多作品」，用精簡卡片呈現
-const FEATURED = ['booking', 'concierge', 'analytics'];
+// 代表作：Case 01、Case 07（AI agent 助理）、Case 04（FEATURED 定義在 cases.ts），其他案例放在「更多作品」，用精簡卡片呈現
 const featured = FEATURED.map((slug) => cases.find((c) => c.slug === slug)!);
 const others = cases.filter((c) => !FEATURED.includes(c.slug));
 const otherGroups = [
@@ -74,7 +73,7 @@ const stepArt: Record<string, StepArtName> = { Discover: 'discover', Define: 'de
               <span class="label">{c.card.label[lang]}</span>
             </div>
             <div class="case-body">
-              <span class="no">CASE {c.no} · {c.period}</span>
+              <span class="no">CASE {c.no} · {c.period}{c.outcome && <span class="outcome">{c.outcome[lang]}</span>}</span>
               <h3>{phrases(c.cardTitle[lang]).map((ph) => <span class="ph">{ph}</span>)}</h3>
               <p>{c.lead[lang]}</p>
               <div class="chips">{c.chips.map((ch, i) => <span class={i === 0 ? 'chip gold' : 'chip'}>{ch}</span>)}</div>
@@ -121,7 +120,7 @@ const stepArt: Record<string, StepArtName> = { Discover: 'discover', Define: 'de
         <p>{s.approach.lead[lang]}</p>
       </div>
       <div class="chain-grid">
-        {approach.map((st) => <div class="step"><span class="step-band"><StepArt name={stepArt[st.title]} /></span><div class="step-body"><span class="n">{st.n}</span><h3>{st.title}</h3><span class="role">{st.role}</span><p class="split"><span class="who">AI</span><span>{st.ai[lang]}</span></p><p class="split"><span class="who me">{lang === 'zh-tw' ? '我' : 'Me'}</span><span>{st.me[lang]}</span></p></div></div>)}
+        {approach.map((st) => <div class="step"><span class="step-band"><StepArt name={stepArt[st.title]} /></span><div class="step-body"><span class="n">{st.n}</span><h3>{st.title}</h3><span class="role">{st.role}</span><p class="split"><span class="who">AI</span><span>{st.ai[lang]}</span></p><p class="split"><span class="who me">{lang === 'zh-tw' ? '我' : 'Me'}</span><span>{st.me[lang]}</span></p>{'ex' in st && <span class="step-ex">{lang === 'zh-tw' ? '例：' : 'See '}{st.ex}</span>}</div></div>)}
       </div>
       <div class="ai-bar"><span><b>AI-Integrated Workflow</b>　{s.approach.barLeft[lang]}</span><span>{s.approach.barRight[lang]}</span></div>
     </div>
@@ -160,15 +159,8 @@ const stepArt: Record<string, StepArtName> = { Discover: 'discover', Define: 'de
         <div><div class="eyebrow">{s.legacy.eyebrow}</div><h2 id="legacy-title">{s.legacy.title[lang].map((t) => <span class="nw">{t}</span>)}</h2></div>
         <p>{s.legacy.lead[lang]}</p>
       </div>
-      <div class="legacy-grid">
-        {legacy.map((l) => (
-          <div class="legacy-card">
-            <h3>{l.title[lang]}</h3><span class="when">{l.when[lang]}</span>
-            <ul>{l.items[lang].map((it) => <li>{it}</li>)}{'works' in l && l.works.map((w) => <li><a href={w.url} target="_blank" rel="noopener" class="work-link">{w.title[lang]} ↗</a></li>)}</ul>
-          </div>
-        ))}
-      </div>
-      <p style="margin-top:28px"><a class="btn btn-ghost" href={profile.contact.behance} target="_blank" rel="noopener">{s.legacy.behance[lang]}</a></p>
+      {/* 首頁只留摘要，三張經歷卡片放在「關於我」（整站審閱 01-19） */}
+      <p class="legacy-links"><a class="btn btn-ghost" href={url(lang, 'about') + '#foundation'}>{s.legacy.aboutLink[lang]}</a> <a class="btn btn-ghost" href={profile.contact.behance} target="_blank" rel="noopener">{s.legacy.behance[lang]}</a></p>
     </div>
   </section>
 

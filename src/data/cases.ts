@@ -18,7 +18,8 @@ export type Block =
   | { t: 'callout'; title: T; text: T }
   | { t: 'decision'; q: T; a: T; text: T; todo?: boolean }
   | { t: 'figure'; src: string[]; alt: T; caption: T; phone?: boolean; pair?: boolean }
-  | { t: 'table'; rows: [T, T, T][]; note?: T; head?: [T, T, T] }
+  /** groups：在第 at 列前面插入一列分組標題，讓長表格分段好讀 */
+  | { t: 'table'; rows: [T, T, T][]; note?: T; head?: [T, T, T]; groups?: { at: number; label: T }[] }
   | { t: 'stats'; items: [Val, T][] }
   | { t: 'guard'; items: [T, string, T][] }
   | { t: 'flow'; items: T[] }
@@ -67,11 +68,17 @@ export interface Case {
   chips: string[];
   meta: [T, T][];
   kpis: [Val, T, T?][];
+  /** 數字卡上方的一行小字，例如交代這些是原型測試結果 */
+  kpiNote?: T;
+  /** 首頁代表作卡片上的成果類型：正式上線、原型測試、分析交付 */
+  outcome?: T;
   hero: { kind: 'image'; src: string; alt: T; caption: T } | { kind: 'tiers'; caption: T } | { kind: 'diagram'; diagram: DiagramKind; caption: T };
   glance?: { problem: T; decision: T; result: T };
   card: { kind: 'phones' | 'image' | 'tiers' | 'diagram'; src?: string[]; diagram?: DiagramKind; label: T };
   /** 只放網站，不放進 PDF 作品集摘要 */
   webOnly?: boolean;
+  /** 結構和其他案例不同時，PDF 作品集摘要改用這裡整理好的決策與成果（內容取自案例內文，不另加事實） */
+  printSummary?: { decisions: { q: T; a: T }[]; outcome: T; stats: [Val, T][] };
   /** 側邊專案：首頁「更多作品」分到側邊專案，並說明補足哪種能力 */
   side?: T;
   sections: Section[];
@@ -103,10 +110,11 @@ const rawCases: Case[] = [
       [b('期間', 'Period'), b('2023.03 — 現在', '2023.03 — present')],
       [b('平台', 'Platforms'), b('官網 · LIFF · 白牌，共用後端與後台', 'Website · LIFF · bank white-label sites, sharing one backend and admin')],
     ],
+    outcome: b('正式上線', 'Shipped'),
     kpis: [
+      ['10%+', b('官網 3.0 上線後，酒店頁的完成訂單比例（原 1～5%）', 'hotel-page booking rate after the v3.0 launch (was 1–5%)'), b('比較官網 3.0 上線前後各 30 天，酒店頁的完成訂單比例從 1～5% 升到 10% 以上（訂單比例來自 Mixpanel）。這是團隊一起交付的成果，我負責產品規劃、UI/UX 與驗收。', 'Comparing the 30 days before and after the v3.0 launch, the hotel-page booking rate rose from 1–5% to over 10% (booking rate from Mixpanel). This was a team result; I was responsible for product planning, UI/UX, and QA.')],
       ['13', b('個面向客人的功能區完成 UI 設計', 'customer-facing modules designed'), b('官網 3.0 的 13 個面向客人的功能區（前台模組），UI 設計全部完成，每頁都附給工程的行為說明。', 'All 13 customer-facing modules of website v3.0 are fully designed, and every page has behavior notes for engineering.')],
       ['11', b('個共用元件庫，讓官網、LIFF 與通知信樣式一致', 'shared component libraries for web, LIFF, and email'), b('官網 3.0 的 Figma 元件頁共 735 個元件與變體，拆成 VI（品牌視覺規範）、字級、色彩、圖示、Email、通用元件等 11 個元件庫，官網、LIFF 與通知信都用同一套。', 'The website v3.0 Figma component page holds 735 components and variants, organized into 11 libraries (visual identity, type scale, color, icons, email, general components, and more) shared by the website, LIFF, and notification emails.')],
-      ['3,548', b('個字串，四種語言集中管理', 'strings managed in one place across 4 languages'), b('官網的 3,548 個文案字串同步成 Figma 四語系變數；2,615 個可綁定的 Figma 文字層全部綁定變數（價格、日期等 264 層另列待審）；已綁定文字與官網字串不一致為 0。', 'All 3,548 website strings were synced to four-language Figma variables, and all 2,615 bindable text layers are bound to them. The 264 layers with prices, dates, and similar content are on a separate review list. Bound text has zero mismatches with the website strings.')],
     ],
     hero: {
       kind: 'image',
@@ -241,8 +249,8 @@ const rawCases: Case[] = [
     title: b('WOTA Journey Rewards：\n把複雜規則變成可交付的規格', 'WOTA Journey Rewards:\nturning complex rules into a spec the team could build from'),
     cardTitle: b('WOTA Journey Rewards：把複雜規則變成可交付的規格', 'WOTA Journey Rewards: turning complex rules into a spec the team could build from'),
     lead: b(
-      '會員等級、房晚入帳、升等積分、兌換與庫存規則彼此牽動。我把這些規則寫成產品需求文件（PRD）和資訊架構（IA），也做成可以實際點擊的原型，讓設計、工程和客服對每一條規則的理解都一樣。',
-      'Tiers, room-night credits, upgrade points, redemptions, and inventory all depend on one another. I turned the rules into a product requirements document (PRD) and an information architecture (IA), plus clickable prototypes, so design, engineering, and support read every rule the same way.',
+      '會員等級、房晚入帳、升等積分、兌換與庫存規則彼此牽動。我把這些規則寫成產品需求文件（PRD）和資訊架構（IA），也做成可以實際點擊的原型，讓設計、工程和客服對每一條規則的理解都一樣。Phase 1 已在 2026 Q3 於官網與 LIFF 上線。',
+      'Tiers, room-night credits, upgrade points, redemptions, and inventory all depend on one another. I turned the rules into a product requirements document (PRD) and an information architecture (IA), plus clickable prototypes, so design, engineering, and support read every rule the same way. Phase 1 launched on the website and LIFF in Q3 2026.',
     ),
     chips: ['Product Management', 'PRD', 'Edge Cases', 'Prototype'],
     meta: [
@@ -278,7 +286,7 @@ const rawCases: Case[] = [
         id: 'decisions', caps: ['pm'], tags: ['PM'], toc: b('關鍵決策', 'Decisions'),
         title: b('規則怎麼定', 'How the rules were settled'),
         blocks: [
-          { t: 'decision', q: b('我的舊版本和產品負責人的新規則衝突，怎麼整合成一份？', 'My earlier version conflicted with the product owner\'s new rules. How do they become one spec?'), a: b('以新規則為唯一來源，把兩版整合成 PRD v2.2', 'Treat the new rules as the single source of truth and merge both into PRD v2.2'), text: b('先前的版本以「1 晚＝1 點、點數可換會籍」為主軸；整合成 PRD v2.2 時，點數拆成只決定等級的「升等積分」與逐筆 24 個月到期的「累計房晚」，移除點數換會籍，改成達標自動升級。', 'My earlier version was built on "1 night = 1 point, and points can be exchanged for a higher tier." In PRD v2.2, points were split into upgrade points, which only set the tier, and accumulated room nights, each expiring after 24 months. Exchanging points for a higher tier was dropped; members now upgrade automatically once they hit the threshold.') },
+          { t: 'decision', q: b('我先前整理的版本和產品負責人發布的新規則衝突，怎麼整合成一份？', 'The version I had drafted earlier conflicted with the new rules the product owner released. How do they become one spec?'), a: b('以新規則為唯一來源，把兩版整合成 PRD v2.2', 'Treat the new rules as the single source of truth and merge both into PRD v2.2'), text: b('先前的版本以「1 晚＝1 點、點數可換會籍」為主軸；整合成 PRD v2.2 時，點數拆成只決定等級的「升等積分」與逐筆 24 個月到期的「累計房晚」，移除點數換會籍，改成達標自動升級。', 'My earlier version was built on "1 night = 1 point, and points can be exchanged for a higher tier." In PRD v2.2, points were split into upgrade points, which only set the tier, and accumulated room nights, each expiring after 24 months. Exchanging points for a higher tier was dropped; members now upgrade automatically once they hit the threshold.') },
           { t: 'decision', q: b('房晚要算付費的晚數，還是實際入住的晚數？', 'Count paid nights or nights actually stayed?'), a: b('以有效入住晚數為基準', 'Count valid nights actually stayed'), text: b('例如「住三付二」這類贈送的房晚也應該計入。這個決定要同步到 PRD、API、帳本、QA 與客服 FAQ，不能只改其中一處。', 'Free nights from offers like "stay 3, pay 2" count too. The decision had to land in the PRD, API, points ledger, QA, and FAQ at the same time, not in just one of them.') },
           { t: 'diagram', kind: 'rules', caption: b('示意圖 · 依專案文件中的數字重繪', 'Diagram · redrawn from project figures') },
           { t: 'decision', q: b('兩種累積機制同時推進，要一次做完還是分段上線？', 'Two earning systems at once: ship together or in phases?'), a: b('分段上線，先定義 Phase 1 範圍', 'In phases, starting with a clearly scoped Phase 1'), text: b('我釐清房晚和積分同時上線時會互相影響的地方之後，把「舊積分停止累積」「新功能可分批開關」「舊資料轉移」拆成獨立任務，降低一次上線過多功能的風險。', 'I mapped where nights and points would affect each other if they launched together, then split the work into separate tasks: stopping old-point accrual, feature flags for a staged rollout, and migrating old data. That lowered the risk of packing too much into one release.') },
@@ -386,7 +394,7 @@ const rawCases: Case[] = [
     ],
     kpis: [
       ['129', b('個狀態畫面', 'state screens'), b('11 月 6 日第一階段完成 18 個頁面、63 個狀態畫面，11 月 12 日擴充到 129 個。每個畫面都用正式頁面的程式，只把資料換成假的。', 'Phase 1 wrapped on Nov 6 with 18 pages and 63 state screens, growing to 129 by Nov 12. Every screen runs the production page code, with only the data swapped for fake data.')],
-      ['1 分鐘', b('內就能看到一個會員狀態（原本約 30 分鐘）', 'or less to see a member state, down from about 30 minutes'), b('以前要準備對應的帳號與資料、等 API 正常，估計約 30 分鐘；現在打開工具切到對應狀態，1 分鐘內就看得到。時間是我自己的估計，沒有正式計時。', 'Before, it took about 30 minutes to set up a matching account and data and wait for the API; now it takes under a minute to open the tool and switch to the state. These are my own estimates, not formal timings.')],
+      ['4', b('種寬度真的重新排版，不只是縮小', 'widths with real responsive layouts, not scaled-down screenshots'), b('1440、1280、1024、375 四種寬度都用正式頁面的程式重新排版。檢查一個狀態的時間，從準備帳號、資料約 30 分鐘縮短到 1 分鐘內；這是我自己的估計，沒有正式計時。', 'Each of the 1440, 1280, 1024, and 375px widths re-lays out the production page code. Checking one state used to take about 30 minutes of setting up an account and data, and now takes under a minute; that’s my own estimate, not a timed measurement.')],
       ['2', b('個正式站的顯示錯誤，在檢查時發現並回報', 'live display bugs found and reported during checks'), b('驗證過程中，發現 2 個已經在正式站影響會員的會員獎勵卡片顯示錯誤，回報給團隊修正。', 'Checks turned up 2 display bugs in member rewards cards that were already affecting members on the live site. I reported both to the team.')],
     ],
     hero: {
@@ -479,8 +487,8 @@ const rawCases: Case[] = [
         id: 'outcome', caps: ['pm', 'ui', 'fe'], tags: ['Outcome'], toc: b('成果與反思', 'Outcome'),
         title: b('建置過程中，就找到正式站的顯示錯誤', 'Catching live display bugs while building the tool'),
         blocks: [
-          { t: 'stats', items: [['129', b('個狀態畫面，不用換帳號就能檢查', 'state screens, viewable without switching accounts')], ['30→1', b('分鐘：檢查一個狀態的時間（估計）', 'minutes to check one state (estimate)')], ['2', b('個正式站顯示錯誤，發現並回報', 'live display bugs found and reported')]] },
-          { t: 'p', text: b('11 月 6 日完成第一階段（18 個頁面、63 個狀態畫面），11 月 12 日擴充到 129 個。驗證時也發現前後端欄位命名不一致。', 'Phase 1 finished on November 6 with 18 pages and 63 state screens, growing to 129 by November 12. Verification also surfaced mismatched field names between frontend and backend.') },
+          { t: 'stats', items: [['129', b('個狀態畫面，不用換帳號就能檢查', 'state screens, viewable without switching accounts')], ['2', b('個正式站顯示錯誤，發現並回報', 'live display bugs found and reported')]] },
+          { t: 'p', text: b('11 月 6 日完成第一階段（18 個頁面、63 個狀態畫面），11 月 12 日擴充到 129 個。驗證時也發現前後端欄位命名不一致。檢查一個狀態的時間，從約 30 分鐘縮短到 1 分鐘內，這是我的估計，沒有正式計時。', 'Phase 1 finished on November 6 with 18 pages and 63 state screens, growing to 129 by November 12. Verification also surfaced mismatched field names between frontend and backend. Checking one state went from about 30 minutes to under a minute, by my estimate; it wasn’t timed.') },
           { t: 'h3', text: b('下次會怎麼做', 'What I\'d do next time') },
           { t: 'p', text: b('下次我會先做驗收時最常卡關的那些狀態，讓工具更早被團隊用起來，再逐步擴充。', 'Next time I\'d start with the states that block reviews most often, get the tool into the team\'s hands sooner, and expand from there.') },
         ],
@@ -506,6 +514,7 @@ const rawCases: Case[] = [
       [b('期間', 'Period'), b('2026.10 — 現在', '2026.10 — present')],
       [b('狀態', 'Status'), b('改版清單已交給產品團隊', 'Backlog handed to the product team')],
     ],
+    outcome: b('分析交付', 'Analysis delivered'),
     kpis: [
       ['9% / 50%', b('未登入 vs 已登入走到訂單表單', 'of logged-out vs logged-in users reach the booking form'), b('點「選擇價格」後，訪客只有 9% 走到訂單表單，會員是 50%；走到表單後兩者完成率差不多（50% 對 46%），落差出在登入這一步。', 'After "Select rate," 9% of logged-out visitors and 50% of members reached the form. Once there, both converted at similar rates (50% vs 46%), so the gap is the login step.')],
       ['44%', b('成功登入的人回到表單', 'of successful logins returned to the form'), b('成功登入的人當中，只有 44% 回到原本的表單，而且註冊後不會自動登入。', 'Of those who logged in successfully, only 44% returned to their form, and signing up does not log people in automatically.')],
@@ -523,7 +532,7 @@ const rawCases: Case[] = [
         id: 'problem', caps: ['pm'], tags: ['PM'], toc: b('問題', 'Problem'),
         title: b('只看得到數字，不知道原因', 'Numbers without reasons'),
         blocks: [
-          { t: 'p', text: b('這個網站就是由我主導產品規劃與介面的官網 3.0。當初上線時沒有先定義要看的指標和事件，所以 2026 年我回頭補上量測，用數據和錄影檢查自己交付的產品。', 'This is website v3.0, the redesign where I led product planning and UI. We hadn\'t defined metrics or events before launch, so in 2026 I went back, added the tracking, and used data and recordings to check the product I had shipped.') },
+          { t: 'p', text: b('這個網站就是由我主導產品規劃與介面的官網 3.0（Case 01）。當初上線時沒有先定義要看的指標和事件，所以 2026 年我回頭補上量測，用數據和錄影檢查自己交付的產品。', 'This is website v3.0 (Case 01), the redesign where I led product planning and UI. We hadn\'t defined metrics or events before launch, so in 2026 I went back, added the tracking, and used data and recordings to check the product I had shipped.') },
           { t: 'flow', items: [b('AI 初步判斷：登入有一半失敗', 'AI\'s first read: half of logins fail'), b('看錄影複查：送出帳密的人 85～90% 成功', 'Recordings: 85–90% of submitted logins succeed'), b('真正卡點：被要求登入的那一刻，以及登入後回不到表單', 'Real bottleneck: the login prompt, and not returning to the form'), b('交付：41 項排好順序的改版建議', 'Delivered: 41 prioritized recommendations')] },
           { t: 'p', text: b('團隊在 Mixpanel（網站數據分析工具）看得到流量下滑、轉換偏低，但不知道原因、也不知道客人卡在哪一步。更麻煩的是，原始數據混了約 26% 的機器流量，部分事件定義也有錯，直接引用會得出錯誤結論。這個案例裡的數字，都已排除機器流量、修正事件定義。', 'The team could see traffic dropping and low conversion in Mixpanel, but not why or where guests got stuck. Worse, about 26% of raw traffic was bots and some events were misdefined, so taking the numbers at face value would lead to the wrong conclusions. Every figure in this case study excludes bot traffic and uses the corrected event definitions.') },
           { t: 'callout', title: b('目標', 'Goal'), text: b('交給產品團隊一份附證據、可以直接排進開發時程的改版清單，也讓每次改版上線後，都能量到它有沒有帶來改善。', 'Give the product team an evidence-backed fix list they can schedule right away, and a way to measure whether each fix helps once it ships.') },
@@ -535,7 +544,7 @@ const rawCases: Case[] = [
         id: 'decisions', caps: ['pm', 'ui'], tags: ['PM', 'UI / UX'], toc: b('關鍵決策', 'Decisions'),
         title: b('分析方法怎麼定', 'Choosing the analysis method'),
         blocks: [
-          { t: 'decision', q: b('要相信數據，還是看使用者實際怎麼操作？', 'Trust the numbers or watch real behavior?'), a: b('以錄影為核心，數據只是背景', 'Recordings first, numbers as context'), text: b('我用 Mixpanel 數據、Clarity 的使用者操作錄影，以及 GTM（設定網站要記錄哪些行為的工具）裡的事件定義三方交叉驗證，任何結論都要在錄影裡看得到對應的行為。錄影工具會自動遮蔽客人輸入的內容，分析只看操作行為。', 'Every conclusion had to match behavior visible in Clarity recordings, cross-checked against Mixpanel and the event definitions in GTM (the tool that sets what the site tracks). The recording tool automatically masks what guests type, so the analysis covers behavior only.') },
+          { t: 'decision', q: b('要相信數據，還是看使用者實際怎麼操作？', 'Trust the numbers or watch real behavior?'), a: b('以錄影為核心，數據只是背景', 'Recordings first, numbers as context'), text: b('我用 Mixpanel 數據、Clarity 的使用者操作錄影，以及 GTM（設定網站要記錄哪些行為的工具）裡的事件定義三方交叉驗證，重要的結論都要能在錄影裡找到對應的行為。錄影工具會自動遮蔽客人輸入的內容，分析只看操作行為。', 'Key conclusions had to match behavior visible in Clarity recordings, cross-checked against Mixpanel and the event definitions in GTM (the tool that sets what the site tracks). The recording tool automatically masks what guests type, so the analysis covers behavior only.') },
           { t: 'decision', q: b('結論怎麼確定不是看錯？', 'How do we know a conclusion is right?'), a: b('換角度重新抽樣檢查 7 輪', 'Seven rounds of re-sampling and cross-checking'), text: b('我複查的 16 項主要結論中，4 項被推翻、6 項被修正。例如「登入有一半失敗」被推翻：實際送出帳密後有 85 到 90% 成功，問題在別處。', 'Of the 16 main conclusions I re-checked, 4 were overturned and 6 revised. "Half of logins fail" was wrong: 85–90% succeed once credentials are submitted. The problem was elsewhere.') },
           { t: 'decision', q: b('問題這麼多，先修哪個？', 'Many issues. Which first?'), a: b('依證據強度與影響排優先', 'Rank by evidence strength and impact'), text: b('41 項發現每項都附證據強度、建議解法與優先等級，另外記下 16 項已排除的說法，避免團隊重複討論。', 'Each of the 41 findings has an evidence rating, proposed fix, and priority. Another 16 ruled-out claims are recorded so the team doesn\'t revisit them.') },
         ],
@@ -613,7 +622,7 @@ const rawCases: Case[] = [
         id: 'outcome', caps: ['pm', 'ui', 'fe'], tags: ['Outcome'], toc: b('成果與反思', 'Outcome'),
         title: b('交付了一份可以排期的待辦，以及每週追蹤', 'A ready-to-schedule backlog and weekly tracking'),
         blocks: [
-          { t: 'stats', items: [['41', b('項附證據的改版建議，已排好優先順序', 'evidence-backed recommendations, already prioritized')], ['2', b('項最優先：登入後接續訂單、落地頁顯示日期與價格', 'top priorities: resume booking after login, and show dates and prices on landing pages')], ['~14%', b('只修第一項，每月訂房最多可能增加的幅度（估算）', 'possible monthly booking increase from the first fix alone (estimate)')]] },
+          { t: 'stats', items: [['41', b('項附證據的改版建議，已排好優先順序', 'evidence-backed recommendations, already prioritized')], ['2', b('項最優先：登入後接續訂單、落地頁顯示日期與價格', 'top priorities: resume booking after login, and show dates and prices on landing pages')]] },
           { t: 'p', text: b('我交付了兩樣東西：一份附證據、可以直接排期的改版清單，以及每週自動產出的追蹤報告。最優先的兩項影響最大、證據也最充分。14% 依改版清單估算：登入後接續訂單每月最多多出的訂房，約為月訂房量的 14%，上線後以每週追蹤驗證。', 'I delivered two things: an evidence-backed fix list that\'s ready to schedule, and an automated weekly tracking report. The top two fixes have the biggest impact and the strongest evidence. The 14% comes from the backlog estimate: the most extra bookings that resuming after login could add each month, as a share of current monthly bookings. Once the fixes ship, the weekly tracking will test it.') },
           { t: 'h3', text: b('下次會怎麼做', 'What I\'d do next time') },
           { t: 'p', text: b('下次我會在分析進行中，就先挑一項改版推上線，用每週追蹤量到成效，再用結果爭取後續改版。', 'Next time I\'d ship one change while the analysis is still running, measure it with the weekly tracking, and use that result to build support for the next fixes.') },
@@ -623,7 +632,7 @@ const rawCases: Case[] = [
   },
   {
     slug: 'research',
-    glance: { problem: b('自我成長社群的成員越來越少，業主不知道原因，也從沒做過使用者研究。', 'A personal growth community was losing members, and the client didn\'t know why and had never done user research.'), decision: b('三組分別研究活躍、流失與潛在用戶；我負責活躍用戶組的主訪。', 'Three teams each studied one group: active, lapsed, and prospective members. I led the interviews for the active-member team.'), result: b('18 場訪談，整理成三類建議向業主簡報。', '18 interviews, synthesized into three areas of recommendations presented to the client.') },
+    glance: { problem: b('自我成長社群的成員越來越少，業主不知道原因，也從沒做過使用者研究。', 'A personal growth community was losing members, and the client didn\'t know why and had never done user research.'), decision: b('團隊分成三組，分別研究活躍、流失與潛在用戶；我負責活躍用戶組的主訪。', 'Three teams each studied one group: active, lapsed, and prospective members. I led the interviews for the active-member team.'), result: b('18 場訪談，整理成三類建議向業主簡報。', '18 interviews, synthesized into three areas of recommendations presented to the client.') },
     no: '05',
     period: '2022.10 — 2023.02',
     eyebrow: 'Case 05 · UX Research',
@@ -726,7 +735,7 @@ const rawCases: Case[] = [
       },
       {
         id: 'outcome', caps: ['pm', 'ui'], tags: ['Outcome'], toc: b('成果與反思', 'Outcome'),
-        title: b('第一次做研究學到的三件事', 'Three lessons from my first research project'),
+        title: b('回頭檢視這次研究，我會調整的三個方法', 'Looking back: three things I’d change in my research method'),
         blocks: [
           { t: 'stats', items: [['18', b('位受訪者，三組各 6 位', 'interviews, 6 per team')], ['3', b('類建議交給業主：新成員融入、社群內容、日常經營', 'areas of recommendations for the client: onboarding, content, and day-to-day running')], ['3', b('件下次會做得不同的事', 'things I\'d do differently next time')]] },
           { t: 'p', text: b('2022 年 12 月，我們向業主簡報研究結果。三組的發現整理成三類建議：怎麼幫新成員融入社群、社群裡要提供哪些內容，以及平常怎麼經營社群。這是我第一次完整走過使用者研究，現在回頭看，有三件事會做得不一樣。', "We presented our research to the client in December 2022. We synthesized the three teams' findings into three areas of recommendations: how to help newcomers settle into the community, what content the community should offer, and how to run it day to day. It was my first full research project, and looking back there are three things I'd do differently.") },
@@ -896,13 +905,14 @@ const rawCases: Case[] = [
  * 2. 「AI 負責／我負責」分工表與數字密集的佐證段落，收進可展開的細節。
  * PDF 作品集摘要仍用 rawCases（不收合），內容不受影響。
  */
-const FOLD: Record<string, [string, number][]> = {
-  booking: [['design', 8], ['design', 11], ['i18n', 2], ['build', 1], ['build', 2]],
-  rewards: [['build', 1], ['outcome', 5]],
-  'ui-spec': [['build', 1], ['outcome', 1]],
+// 第三個值是收合按鈕的文字，直接預告裡面的內容（整站審閱 C-6）；分工表沿用「看 AI 與我的分工」
+const FOLD: Record<string, [string, number, T?][]> = {
+  booking: [['design', 8, b('看官網的 Figma 檔與元件庫規模', 'Website Figma files and component libraries')], ['design', 11, b('看 LIFF 的設計規模與設計系統手冊', 'LIFF design scope and design system guidelines')], ['i18n', 2, b('看四種語言的檢查範圍', 'How the four languages were checked')], ['build', 1, b('看 2023～2026 年的驗收與修正紀錄', 'QA and fix records, 2023–2026')], ['build', 2]],
+  rewards: [['build', 1], ['outcome', 5, b('看規格的版本演進', 'How the spec evolved')]],
+  'ui-spec': [['build', 1], ['outcome', 1, b('看工具從 63 個擴充到 129 個狀態的過程', 'How the tool grew from 63 to 129 states')]],
   analytics: [['build', 1]],
-  research: [['fieldwork', 0]],
-  memory: [['build', 2], ['build', 3]],
+  research: [['fieldwork', 0, b('看招募與訪談細節', 'Recruiting and interview details')]],
+  memory: [['build', 2, b('看字幕延遲與錄音保存的數字', 'Caption delay and recording safety figures')], ['build', 3]],
   concierge: [],
 };
 const detailsLabel = b('看細節與數據', 'Details and figures');
@@ -926,8 +936,9 @@ export const cases: Case[] = rawCases.map((c) => {
   const sections = c.sections.map((sec) => {
     const blocks = sec.blocks
       .map((bk, i): Block => {
-        if (!fold.some(([id, idx]) => id === sec.id && idx === i)) return bk;
-        const label = bk.t === 'table' && !bk.head ? splitLabel : detailsLabel;
+        const hit = fold.find(([id, idx]) => id === sec.id && idx === i);
+        if (!hit) return bk;
+        const label = hit[2] ?? (bk.t === 'table' && !bk.head ? splitLabel : detailsLabel);
         return { t: 'more', label, blocks: [bk] };
       })
       .filter((bk) => {
@@ -948,12 +959,20 @@ export const cases: Case[] = rawCases.map((c) => {
 });
 
 /** PDF 作品集摘要用：排除只放網站的案例 */
-export const printCases = rawCases.filter((c) => !c.webOnly);
+// PDF 作品集摘要：先放代表作 01、07、04，再放其他（FEATURED 定義在下方，這裡用字面值避免先後順序問題）
+const PRINT_FIRST = ['booking', 'concierge', 'analytics'];
+export const printCases = [...PRINT_FIRST.map((s) => rawCases.find((c) => c.slug === s)!), ...rawCases.filter((c) => !PRINT_FIRST.includes(c.slug))].filter((c) => !c.webOnly);
+
+/** 代表作：首頁大卡片的順序，也是案例頁「上一個／下一個」優先走的順序 */
+export const FEATURED = ['booking', 'concierge', 'analytics'];
+export const isFeatured = (slug: string) => FEATURED.includes(slug);
+// 上一個／下一個：先走完代表作 01 → 07 → 04，再接其他案例，最後回到第一個代表作
+const navOrder = [...FEATURED.map((s) => cases.find((c) => c.slug === s)!), ...cases.filter((c) => !FEATURED.includes(c.slug))];
 
 export function neighbors(slug: string) {
-  const i = cases.findIndex((c) => c.slug === slug);
+  const i = navOrder.findIndex((c) => c.slug === slug);
   return {
-    prev: cases[(i - 1 + cases.length) % cases.length],
-    next: cases[(i + 1) % cases.length],
+    prev: navOrder[(i - 1 + navOrder.length) % navOrder.length],
+    next: navOrder[(i + 1) % navOrder.length],
   };
 }

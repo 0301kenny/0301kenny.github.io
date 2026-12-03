@@ -50,7 +50,7 @@ const { blocks, lang } = Astro.props;
         <>
           <table class={bk.head ? 'wrap-first' : undefined}>
             <thead><tr>{(bk.head ?? [ui.case.stage, ui.case.aiDoes, ui.case.iDo]).map((h) => <th>{h[lang]}</th>)}</tr></thead>
-            <tbody>{bk.rows.map(([a, b, c]) => <tr><td>{a[lang]}</td><td>{b[lang]}</td><td>{c[lang]}</td></tr>)}</tbody>
+            <tbody>{bk.rows.map(([a, b, c], i) => <>{bk.groups?.filter((g) => g.at === i).map((g) => <tr class="group"><th colspan="3" scope="rowgroup">{g.label[lang]}</th></tr>)}<tr><td>{a[lang]}</td><td>{b[lang]}</td><td>{c[lang]}</td></tr></>)}</tbody>
           </table>
           {bk.note && <p class="note">{bk.note[lang]}</p>}
         </>

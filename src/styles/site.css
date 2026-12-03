@@ -290,3 +290,8 @@
   @media (max-width: 600px) { .early a { white-space: normal; } .early-label { display: block; } }
   /* 前後對照的箭頭：和數字分色、字級較小 */
   b .arr, .tk-metrics .arr { display: inline-block; font-size: .5em; font-style: normal; color: var(--accent, #2F64A8); margin: 0 .35em; vertical-align: .35em; font-weight: 500; }
+/* 代表作卡片的成果類型（正式上線、原型測試、分析交付） */
+.case-body .no .outcome { display: inline-block; margin-left: 10px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; letter-spacing: .04em; color: var(--ink-2); }
+/* 工作方式卡片底部的案例例子 */
+.step-ex { display: block; margin-top: 10px; font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
+.legacy-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }

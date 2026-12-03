@@ -12,6 +12,12 @@ const site = c.portfolio.replace(/^https?:\/\//, '');
 const pick = (slug: string) => {
   const cs = cases.find((x) => x.slug === slug)!;
   const sec = (id: string) => cs.sections.find((s) => s.id === id)!;
+  // 結構不同的案例（Case 07）用 printSummary
+  if (cs.printSummary) {
+    const ps = cs.printSummary;
+    const goal = sec('problem').blocks.find((b): b is Extract<Block, { t: 'callout' }> => b.t === 'callout');
+    return { cs, decisions: ps.decisions, outcome: { text: ps.outcome }, outcomeStats: { items: ps.stats }, goal, table: undefined, compare: undefined };
+  }
   const decisions = sec('decisions').blocks.filter((b): b is Extract<Block, { t: 'decision' }> => b.t === 'decision');
   const outcome = sec('outcome').blocks.find((b): b is Extract<Block, { t: 'p' }> => b.t === 'p' && !b.todo);
   const outcomeStats = sec('outcome').blocks.find((b): b is Extract<Block, { t: 'stats' }> => b.t === 'stats');
@@ -61,7 +67,7 @@ const heroSrc = (cs: (typeof cases)[number]) => (cs.hero.kind === 'image' ? prin
   .stats div { border: .6pt solid #22385A; border-radius: 3mm; padding: 4mm 5mm; }
   .stats b { display: block; font-size: 22pt; font-weight: 300; color: #fff; }
   .stats span { font-size: 8.5pt; color: #8597B0; }
-  .index { margin-top: 9mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .index { margin-top: 9mm; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
   .index div { border-top: 1.2pt solid #9CC3F0; padding-top: 3mm; }
   .index small { display: block; font-size: 8pt; color: #8597B0; letter-spacing: .1em; }
   .index b { display: block; margin-top: 1.5mm; font-size: 12pt; font-weight: 500; color: #fff; line-height: 1.45; }
@@ -164,7 +170,7 @@ const heroSrc = (cs: (typeof cases)[number]) => (cs.hero.kind === 'image' ? prin
     <footer><span>Full case studies, process evidence, and reflections are on the portfolio site</span><span>2026.11</span></footer>
   </section>
 
-  {pages.map(({ cs, decisions, outcome, outcomeStats, goal, table, compare }) => (
+  {pages.map(({ cs, decisions, outcome, outcomeStats, goal, table, compare }, pi) => (
     <section class="page">
       <div class="case-head">
         <span class="eyebrow">{cs.eyebrow}</span>
@@ -194,7 +200,7 @@ const heroSrc = (cs: (typeof cases)[number]) => (cs.hero.kind === 'image' ? prin
           {compare && <div class="evidence"><h3>{compare.title ? compare.title[lang] : 'Process evidence: how I corrected AI'}</h3><p>{compare.me[lang]}</p><small>{compare.source[lang]}</small></div>}
         </div>
       </div>
-      <footer><span>Kenny Cheng · Portfolio Summary</span><span>Case {cs.no} / 04</span></footer>
+      <footer><span>Kenny Cheng · Portfolio Summary</span><span>Case {cs.no} · {pi + 1} / {pages.length}</span></footer>
     </section>
   ))}
 </body>

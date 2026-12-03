@@ -74,7 +74,7 @@ const pct = [
 // Case 07
 const L = (zhLines: string[], enLines: string[]) => (zh ? zhLines : enLines);
 const modes = [
-  { title: t('顧問助理', 'Advisor assistant'), rows: [L(['顧問'], ['Advisors']), L(['低：顧問自己判斷'], ['Low: advisor', 'judges']), L(['顧問主動詢問'], ['Advisor asks'])], pick: false },
+  { title: t('顧問助理', 'Advisor helper'), rows: [L(['顧問'], ['Advisors']), L(['低：顧問自己判斷'], ['Low: advisor', 'decides']), L(['顧問主動詢問'], ['Advisor asks'])], pick: false },
   { title: t('客人管家', 'Guest concierge'), rows: [L(['客人'], ['Guests']), L(['最高：直接傳給客人'], ['Highest: goes', 'straight to guests']), L(['幾乎沒有'], ['Almost none'])], pick: false },
   { title: t('幫顧問擬稿', 'Drafts for advisors'), rows: [L(['客人（經過顧問）'], ['Guests, via', 'advisors']), L(['低：顧問先看過'], ['Low: advisor', 'reviews first']), L(['每則由顧問確認'], ['Advisor approves', 'every reply'])], pick: true },
 ];
@@ -391,7 +391,7 @@ const privSteps = [L(['2,734 段', '官網聊天對話'], ['2,734 website', 'cha
           ))}
         </g>
       ))}
-      <text x="240" y="276" text-anchor="middle" font-size="13" fill="var(--d-ink-2)">{t('AI agent 助理的自動回覆只保留成測試開關', 'The assistant’s auto-reply kept only as a test switch')}</text>
+      <text x="240" y="276" text-anchor="middle" font-size="13" fill="var(--d-ink-2)">{t('AI agent 助理的自動回覆只保留成測試開關', 'Auto-reply is kept for testing only')}</text>
     </svg>
   )}
   {kind === 'scores' && (

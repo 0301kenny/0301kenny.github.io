@@ -93,7 +93,7 @@ const { blocks, lang } = Astro.props;
           <div class="tk-row">
             <span class="tk-label">{zh ? '問題' : 'Problem'}</span>
             <div class="tk-body">
-              {bk.who && <span class="tk-who">{bk.who.map((r) => <span class={`role role-${r}`}>{roleName(r)}</span>)}<span class="tk-who-note">{bk.raised ? (zh ? '提出' : 'raised it') : (zh ? '遇到' : 'affected')}</span></span>}
+              {bk.who && <span class="tk-who">{!zh && <span class="tk-who-note">{bk.raised ? 'Raised by' : 'Faced by'}</span>}{bk.who.map((r) => <span class={`role role-${r}`}>{roleName(r)}</span>)}{zh && <span class="tk-who-note">{bk.raised ? '提出' : '遇到'}</span>}</span>}
               <p>{bk.problem[lang]}</p>
               {bk.quote && bk.quoteIn !== 'cause' && quoteBox}
             </div>
@@ -102,7 +102,7 @@ const { blocks, lang } = Astro.props;
             <span class="tk-label">{bk.cause ? (zh ? '原因' : 'Cause') : (zh ? '判斷' : 'Judgment')}</span>
             <div class="tk-body">
               {bk.quote && bk.quoteIn === 'cause' && quoteBox}
-              {bk.cause && <p>{bk.causeBy && <span class={`role role-${bk.causeBy} tk-cause-by`}>{roleName(bk.causeBy)}{zh ? ' 找到' : ' found'}</span>}{bk.cause[lang]}</p>}
+              {bk.cause && <p>{bk.causeBy && <span class={`role role-${bk.causeBy} tk-cause-by`}>{zh ? `${roleName(bk.causeBy)} 找到` : bk.causeBy === 'me' ? 'I found' : `${roleName(bk.causeBy)} found`}</span>}{bk.cause[lang]}</p>}
               {!bk.cause && bk.think && <p>{bk.think[lang]}</p>}
             </div>
           </div>}

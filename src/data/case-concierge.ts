@@ -33,9 +33,9 @@ export const conciergeCase: Case = {
   chips: ['Product Design', 'AI Product', 'LLM Evaluation', 'Privacy'],
   meta: [
     [b('我的角色', 'My role'), b('決定產品方向、需求與畫面，設計測驗並驗收；程式由 AI（Claude Code）撰寫，另一個 AI（Codex）負責獨立檢查與評分', 'Set product direction, requirements, and screens, designed the tests, and signed off. Claude Code wrote the code; Codex, a second AI, checked and scored independently')],
-    [b('產品', 'Product'), b('WOTA 真人顧問在 LINE 回覆客人時用的工作台，AI agent 助理先幫忙擬好回覆', 'The workbench WOTA’s human advisors use to answer guests on LINE, where an AI assistant drafts replies first')],
+    [b('產品', 'Product'), b('WOTA 真人顧問在 LINE 回覆客人時用的工作台，AI agent 助理先幫忙擬好回覆', 'The workbench WOTA’s human advisors use to answer guests on LINE, with an AI assistant drafting each reply first')],
     [b('期間', 'Period'), b('2026.10 — 現在', '2026.10 — present')],
-    [b('狀態', 'Status'), b('內部原型，已接上 LINE 測試帳號並供同事遠端試用', 'Internal prototype, connected to a LINE test account and open to colleagues for remote trials')],
+    [b('狀態', 'Status'), b('內部原型，已接上 LINE 測試帳號並供同事遠端試用', 'Internal prototype, connected to a LINE test account and available for colleagues to try remotely')],
   ],
   kpis: [
     ['58%→0%', b('回覆含找不到出處的內容', 'of replies with unsourced content'), b('改版前，用真實客人的多輪對話測驗，58% 的回覆裡有找不到出處的內容。重新設計 AI agent 助理處理每一句的方式後，兩輪測驗送出的回覆（180 則、203 則）都沒有發現找不到出處的內容，回覆字數也從 65 字降到 34 字。這是測驗結果，不是正式上線成效。', 'Before the redesign, 58% of replies in multi-turn tests built on real guest conversations contained unsourced content. After redesigning how the AI assistant handles each message, none turned up in the replies from two test rounds (180 and 203 replies), and median reply length fell from 65 to 34 Chinese characters. These are test results, not live results.')],

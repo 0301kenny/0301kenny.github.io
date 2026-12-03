@@ -129,16 +129,16 @@ const { blocks, lang } = Astro.props;
       );
     case 'chat': {
       const zh = lang === 'zh-tw';
-      const col = (title: string, msgs: ['guest' | 'ai', { 'zh-tw': string; en: string }][], after: boolean) => (
+      const col = (title: string | null, msgs: ['guest' | 'ai', { 'zh-tw': string; en: string }][], after: boolean) => (
         <div class={`chat-col${after ? ' after' : ''}`}>
-          <small>{title}</small>
+          {title && <small>{title}</small>}
           {msgs.map(([who, text]) => <div class={`bubble ${who}`}><span class="who">{who === 'guest' ? (zh ? '客人' : 'Guest') : (zh ? 'AI 助理' : 'AI assistant')}</span>{text[lang]}</div>)}
         </div>
       );
       return (
-        <figure class="fig chat-fig">
-          <div class="chat">{col(zh ? '改前' : 'Before', bk.before, false)}{col(zh ? '改後' : 'After', bk.after, true)}</div>
-          <figcaption>{bk.caption[lang]}</figcaption>
+        <figure class={`fig chat-fig${bk.after ? '' : ' solo'}`}>
+          <div class="chat">{bk.after ? <>{col(zh ? '改前' : 'Before', bk.before, false)}{col(zh ? '改後' : 'After', bk.after, true)}</> : col(null, bk.before, false)}</div>
+          {bk.caption && <figcaption>{bk.caption[lang]}</figcaption>}
         </figure>
       );
     }

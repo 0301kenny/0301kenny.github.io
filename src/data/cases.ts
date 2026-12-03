@@ -44,7 +44,8 @@ export type Block =
   | { t: 'compare'; ai: T; me: T; source: T; title?: T; aiLabel?: T; meLabel?: T }
   | { t: 'more'; label: T; blocks: Block[] }
   /** 示意對話：改前、改後兩欄，每則訊息標出是客人還是 AI */
-  | { t: 'chat'; caption: T; before: ['guest' | 'ai', T][]; after: ['guest' | 'ai', T][] };
+  // 沒有 after 時只顯示一欄訊息（例如單則客人提問），不顯示改前／改後標題
+  | { t: 'chat'; caption?: T; before: ['guest' | 'ai', T][]; after?: ['guest' | 'ai', T][] };
 
 export interface Section {
   id: string;

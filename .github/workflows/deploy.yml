@@ -28,6 +28,21 @@ jobs:
       # 隱藏數據版：VARIANT=lite 建置到 dist-lite，再放進 dist/lite，部署在 /lite/
       - run: VARIANT=lite npm run build
       - run: mkdir -p dist/lite && cp -R dist-lite/. dist/lite/
+      # 預覽版：ai-concierge-v2、ai-concierge-v3 兩個分支各自建置，部署在 /v2/、/v3/（網站本身不連過去，維持 noindex）
+      - uses: actions/checkout@v4
+        with:
+          ref: ai-concierge-v2
+          path: _preview/v2
+      - uses: actions/checkout@v4
+        with:
+          ref: ai-concierge-v3
+          path: _preview/v3
+      - name: Build previews
+        run: |
+          for v in v2 v3; do
+            (cd "_preview/$v" && npm ci && SITE_BASE="/$v/" npm run build)
+            mkdir -p "dist/$v" && cp -R "_preview/$v/dist/." "dist/$v/"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

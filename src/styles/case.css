@@ -271,3 +271,5 @@
 .tk-metrics.small b { font-size: 16px; }
 .tk-body > p + .tk-quote { margin-top: 10px; margin-bottom: 0; }
 .role-agent { background: #fff; border: 1px solid var(--accent); color: var(--accent); padding: 3px 8px; }
+/* 英文角色標籤（AI assistant、Engineer）比較長，欄位放寬 */
+:lang(en) .tk-steps li { grid-template-columns: 6.6em 1fr; }

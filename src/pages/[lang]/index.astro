@@ -18,7 +18,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-// 代表作：Case 01、Case 07（AI 旅遊顧問，ai-concierge 版本）、Case 04，其他案例放在「更多作品」，用精簡卡片呈現
+// 代表作：Case 01、Case 07（AI agent 助理，ai-concierge 版本）、Case 04，其他案例放在「更多作品」，用精簡卡片呈現
 const FEATURED = ['booking', 'concierge', 'analytics'];
 const featured = FEATURED.map((slug) => cases.find((c) => c.slug === slug)!);
 const others = cases.filter((c) => !FEATURED.includes(c.slug));

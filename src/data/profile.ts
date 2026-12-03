@@ -11,8 +11,8 @@ export const profile = {
     en: ['Complex booking and loyalty rules,', 'made <em>easy to use</em>,', 'from requirements to launch.'],
   },
   heroLead: {
-    'zh-tw': '我有 8 年以上的產品設計經驗，在高端旅宿訂房平台負責官網與 LINE 訂房的需求規劃、介面設計與上線驗收。研究、規格和前端實作都用 AI 加快，方向與驗收由我決定。上線之後，我會回頭用數據和錄影，檢查自己交付的東西。',
-    en: 'Product designer with 8+ years of experience. At a luxury hotel booking platform, I own requirements, UI design, and launch QA for the website and LINE booking. I use AI to speed up research, specs, and frontend work, and I set the direction and sign off on the results. After launch, I go back to the data and session recordings to check what I shipped.',
+    'zh-tw': '我有 8 年以上的產品設計經驗，在高端旅宿訂房平台負責官網與 LINE 訂房的需求規劃、介面設計與上線驗收。研究、規格和前端實作都用 AI 加快，方向與驗收由我決定。目前專注於開發「客服銷售 AI agent 助理」。',
+    en: 'Product designer with 8+ years of experience. At a luxury hotel booking platform, I own requirements, UI design, and launch QA for the website and LINE booking. I use AI to speed up research, specs, and frontend work, and I set the direction and sign off on the results. I’m currently focused on building an AI assistant (an AI agent) for customer service and sales.',
   } as T,
   ctaWork: { 'zh-tw': '看代表作品 ↓', en: 'See selected work ↓' } as T,
   ctaResume: { 'zh-tw': '下載一頁履歷', en: 'Download resume' } as T,
@@ -127,7 +127,7 @@ export const legacy = [
 ] as const;
 
 export const timeline = [
-  { when: { 'zh-tw': '2023.03 — 現在', en: '2023.03 — Present' }, now: true, title: 'Product Designer', org: { 'zh-tw': 'WOTA 沃塔國際旅行社 · 旅宿訂房平台、會員獎勵、郵輪產品', en: 'WOTA (Wota Lifestyle) · hotel booking platform, member rewards, cruise products' } },
+  { when: { 'zh-tw': '2023.03 — 現在', en: '2023.03 — Present' }, now: true, title: 'Product Designer', org: { 'zh-tw': 'WOTA 沃塔國際旅行社 · 旅宿訂房平台、會員獎勵、郵輪產品、AI agent 助理', en: 'WOTA (Wota Lifestyle) · hotel booking platform, member rewards, cruise products, AI assistant' } },
   { when: '2018.08 — 2023.03', key: 'fusion', title: 'UI/UX Designer', org: { 'zh-tw': '融創新科 · 負責 UI 系統、UX Flow 與 RWD', en: 'Fusion Next · UI systems, UX flows, and responsive design' } },
   { when: '2014.04 — 2018.02', title: { 'zh-tw': '視覺設計總監', en: 'Visual Design Director' }, org: { 'zh-tw': '台中廣天宮（宗教組織）· 多媒體開發主管，品牌視覺與網站規劃', en: 'Taichung Guangtian Temple (a religious organization) · multimedia lead, brand visuals and web' } },
   { when: '2010.10 — 2013.12', title: { 'zh-tw': '設計總監', en: 'Design Director' }, org: { 'zh-tw': '岱展有限公司 · 帶領 3–4 人，品牌、包裝與 CIS', en: 'Daizhan (food retail) · led a team of 3–4 working on brand, packaging, and identity' } },

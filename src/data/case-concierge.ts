@@ -475,9 +475,9 @@ export const conciergeCase: Case = {
       title: b('目前證明了什麼', 'What this has shown so far'),
       blocks: [
         { t: 'stats', items: [
-          ['58%→0%', b('回覆含找不到出處的內容（真實客人問題，兩輪測驗）', 'of replies with unsourced content (real guest questions, two test rounds)')],
-          ['14→0', b('AI agent 助理重問客人說過的事（54 句固定考題）', 'repeat questions about things the guest had already said (54-message fixed test)')],
-          ['~78%', b('相近品質下的成本降幅（方案比較）', 'lower cost at similar quality (comparing approaches)')],
+          ['58%→0%', b('回覆含找不到出處的內容', 'of replies with unsourced content')],
+          ['14→0', b('AI agent 助理重問客人說過的事', 'repeat questions about things the guest had already said')],
+          ['~78%', b('相近品質下的成本降幅', 'lower cost at similar quality')],
           ['3 天', b('做出可扮演客人測試的模擬 LINE 和工作台', 'to build a LINE simulator and an advisor workbench for role-play testing')],
         ] },
         { t: 'h3', text: b('已經證明', 'Shown') },

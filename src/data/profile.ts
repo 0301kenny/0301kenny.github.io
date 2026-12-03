@@ -188,6 +188,9 @@ export const downloads = [
   { ext: { 'zh-tw': 'PDF · 5 頁', en: 'PDF · 5 pages' }, title: { 'zh-tw': '作品集摘要', en: 'Portfolio summary (Chinese)' }, desc: { 'zh-tw': '四個案例的關鍵決策與成果，一案一頁', en: 'Key decisions and outcomes from four case studies, one page each' }, file: 'files/KennyCheng_Portfolio_Summary_2026_zh.pdf' },
 ];
 
+// 預覽版：PDF 與履歷裡的作品集網址指向自己的子路徑（例如 /v3）
+if (process.env.SITE_BASE && !LITE) profile.contact.portfolio = 'https://0301kenny.github.io' + process.env.SITE_BASE.replace(/\/$/, '');
+
 // 隱藏數據版：換掉營運數據、作品集網址指向 /lite，下載區改用隱藏版 PDF
 if (LITE) {
   liteDeep(profile);

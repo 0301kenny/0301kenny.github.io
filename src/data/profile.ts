@@ -19,7 +19,7 @@ export const profile = {
   stats: [
     { value: '8+', label: { 'zh-tw': '年產品設計經驗', en: 'years in product design' } },
     { value: '2', label: { 'zh-tw': '個訂房通路，由我主導設計到上線', en: 'booking channels I led from design to launch' } },
-    { value: '10%+', label: { 'zh-tw': '官網 3.0 上線後，酒店頁的完成訂單比例（原 1～5%）', en: 'hotel-page booking rate after the v3.0 launch (was 1–5%)' } },
+    { value: '10%+', label: { 'zh-tw': '官網 3.0 上線後，酒店頁的完成訂單比例（原 1～5%）', en: 'hotel-page conversion rate after the v3.0 launch (was 1–5%)' } },
   ],
   heroTag: { 'zh-tw': '官網、LINE、銀行合作網站', en: 'Website · LINE · bank partner sites' } as T,
   contact: {
@@ -66,7 +66,7 @@ export const sections = {
       en: 'As a design director and later a visual design director, I was responsible for brand identity, packaging, and print production. That work raised my standards for typography, color, and detail.',
     } as T,
     behance: { 'zh-tw': '在 Behance 看更多作品 ↗', en: 'More work on Behance ↗' } as T,
-    aboutLink: { 'zh-tw': '在「關於我」看完整的品牌與視覺經歷 →', en: 'See my full brand and visual design background →' } as T,
+    aboutLink: { 'zh-tw': '在「關於我」看完整的品牌與視覺經歷 →', en: 'Learn more about my background in brand and visual design →' } as T,
   },
   experience: {
     eyebrow: 'Experience',
@@ -92,7 +92,7 @@ export const approach = [
   { n: '01', title: 'Discover', role: 'Research', ai: { 'zh-tw': '擷取數據、整理錄影標註與統計', en: 'Pulls data, tags recordings, and runs counts' }, me: { 'zh-tw': '定義要回答的問題，看錄影推翻或修正結論', en: 'Defines the questions, and checks recordings to overturn or revise findings' }, ex: 'Case 04' },
   { n: '02', title: 'Define', role: 'PM', ai: { 'zh-tw': '整理規則、比對各版文件、產出 PRD 初稿', en: 'Organizes rules, diffs versions, and drafts the PRD' }, me: { 'zh-tw': '判斷規則衝突，決定以哪份為準和交付範圍', en: 'Resolves conflicts, and picks the source of truth and the scope' }, ex: 'Case 02' },
   { n: '03', title: 'Design', role: 'UI / UX', ai: { 'zh-tw': '比對新設計稿與現行畫面的差異', en: 'Diffs new designs against live screens' }, me: { 'zh-tw': '規劃資訊架構、流程與介面，建立共用元件', en: 'Shapes the IA, flows, and UI, and builds shared components' }, ex: 'Case 01' },
-  { n: '04', title: 'Build', role: 'Frontend', ai: { 'zh-tw': '依規格用 Claude Code 寫前端程式', en: 'Writes frontend code from the spec, using Claude Code' }, me: { 'zh-tw': '定義介面要怎麼運作，審查程式與畫面是否符合既有規範', en: 'Defines how the interface should behave, and reviews code and screens against our standards' }, ex: 'Case 03' },
+  { n: '04', title: 'Build', role: 'Frontend', ai: { 'zh-tw': '依規格用 Claude Code 寫前端程式', en: 'Claude Code writes the frontend code from the spec' }, me: { 'zh-tw': '定義介面要怎麼運作，審查程式與畫面是否符合既有規範', en: 'Defines how the interface should behave and reviews code and screens against our standards' }, ex: 'Case 03' },
   { n: '05', title: 'Validate', role: 'QA', ai: { 'zh-tw': '整理測試案例和回報的問題', en: 'Compiles test cases and reported issues' }, me: { 'zh-tw': '實際操作驗收、複查 AI 的結論，決定優先順序與能否上線', en: 'Runs hands-on QA, double-checks what AI concludes, sets priorities, and makes the go/no-go call' }, ex: 'Case 01' },
 ] as const;
 

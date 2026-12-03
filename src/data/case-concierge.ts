@@ -49,17 +49,17 @@ export const conciergeCase: Case = {
   glance: {
     problem: b('初版 AI agent 助理只能回答單一問題、條件太死板，知識庫和工作流也沒有持續維護。挑戰是讓 AI agent 助理減輕真人顧問的負擔，又不編造價格與承諾，最終仍由顧問判斷。', 'The first AI assistant could only answer one question at a time, its rules were too rigid, and its knowledge bases and workflows weren’t kept up to date. The challenge: lighten human advisors’ load without the AI assistant making up prices or promises, while advisors keep the final say.'),
     decision: b('我主導三件事：決定 AI agent 助理先替顧問擬稿、由顧問確認送出；用測驗推翻錯誤的結論；把真實需求放回產品。AI 寫程式很快，做錯也快，所以判斷最重要。', 'I led the work on three fronts: having the AI assistant draft replies for advisors to approve, using tests to overturn wrong conclusions, and putting real guest and advisor needs back at the center of the product. AI builds fast and goes wrong just as fast, so judgment matters most.'),
-    result: b('5 週內做出接上 LINE 測試帳號的原型，並建立可以重做的測驗；公平重測後留下便宜很多的查資料做法，顧問提出的介面問題也已修正。', 'Within 5 weeks, the prototype was running on a LINE test account, backed by a repeatable test. A retest under the same conditions let us keep the far cheaper lookup approach, and the interface issues advisors raised were fixed.'),
+    result: b('5 週內做出接上 LINE 測試帳號的原型，並建立可以重做的測驗；公平重測後留下便宜很多的查資料做法，顧問提出的介面問題也已修正。', 'Within 5 weeks, the prototype was running on a LINE test account, with a repeatable test in place. A retest under the same conditions let us keep the far cheaper lookup approach, and the interface issues advisors raised were fixed.'),
   },
   // PDF 作品集摘要依固定章節（decisions、build…）擷取；本案結構不同，改用 printSummary（內容取自下方內文）
   printSummary: {
     decisions: [
       { q: b('AI agent 助理該直接回客人，還是先幫顧問？', 'Should the AI assistant answer guests directly, or help advisors?'), a: b('先替顧問擬稿，顧問確認後才送出', 'Draft replies for advisors, who approve before anything is sent') },
-      { q: b('「從資料庫找答案品質比較差」的結論可信嗎？', 'Could we trust the finding that knowledge-base lookup gave worse quality?'), a: b('在相同條件下公平重測：兩種做法品質相近，留下便宜的做法', 'Retest under the same conditions: quality was about the same, so we kept the cheaper approach') },
-      { q: b('測驗「通過」，就代表好用嗎？', 'Does passing the test mean it works well?'), a: b('改用真實客人的問題考，並依顧問試用回饋，把提醒和回覆框分開', 'Test with real guest questions, and separate reminders from the reply box based on advisor feedback') },
+      { q: b('「從資料庫找答案品質比較差」的結論可信嗎？', 'Could we trust the finding that knowledge-base lookup produced lower-quality replies?'), a: b('在相同條件下公平重測：兩種做法品質相近，留下便宜的做法', 'Retest under the same conditions: quality was about the same, so we kept the cheaper approach') },
+      { q: b('測驗「通過」，就代表好用嗎？', 'Does passing the test mean the assistant works well in practice?'), a: b('改用真實客人的問題考，並依顧問試用回饋，把提醒和回覆框分開', 'Test with real guest questions and separate reminders from the reply box based on advisor feedback') },
       { q: b('繼續補規則，還是重新設計做法？', 'Keep adding rules, or redesign the approach?'), a: b('回到「回好一則訊息需要什麼」，重新設計整體做法', 'Go back to what a good reply to one message needs, and redesign the whole approach') },
     ],
-    outcome: b('5 週內做出接上 LINE 測試帳號的原型，並建立可以重做的測驗；公平重測後留下便宜很多的查資料做法，顧問提出的介面問題也已修正。以上是內部原型的測試結果，不是正式上線成效。', 'Within 5 weeks, the prototype was running on a LINE test account, backed by a repeatable test. A retest under the same conditions let us keep the far cheaper lookup approach, and the interface issues advisors raised were fixed. These are results from internal prototype tests, not live results.'),
+    outcome: b('5 週內做出接上 LINE 測試帳號的原型，並建立可以重做的測驗；公平重測後留下便宜很多的查資料做法，顧問提出的介面問題也已修正。以上是內部原型的測試結果，不是正式上線成效。', 'Within 5 weeks, the prototype was running on a LINE test account, with a repeatable test in place. A retest under the same conditions let us keep the far cheaper lookup approach, and the interface issues advisors raised were fixed. These findings come from internal prototype testing, not from the live product.'),
     stats: [
       ['58%→0%', b('回覆含找不到出處的內容', 'of replies with unsourced content')],
       ['14→0', b('AI agent 助理重問客人說過的事', 'repeat questions about things the guest had already said')],
@@ -77,7 +77,7 @@ export const conciergeCase: Case = {
         { t: 'p', text: b('過去由真人顧問查價、查政策，再組成一則回覆；這個專案做的 AI agent 助理，會先替顧問擬好回覆。', 'Human advisors used to look up rates and policies and put each reply together. The AI assistant built in this project now drafts the reply for them first.') },
         { t: 'callout', title: b('目標', 'Goal'), text: b('效率：讓顧問回覆得更快。品質：每一句話都要有依據，AI agent 助理不能為了回得通順而編造價格、禮遇或承諾。', 'Speed: help advisors reply faster. Quality: back every sentence with a source, and never let the AI assistant make up prices, perks, or promises just to sound fluent.') },
         { t: 'h3', text: b('我負責的部分', 'What I did') },
-        { t: 'p', text: b('我負責產品方向，並推進開發：決定要做什麼、畫面長怎樣、怎麼測驗，以及每一輪要接受、退回還是換方向。程式由 AI（Claude Code）寫；重要的計畫和測驗，另外請第二個 AI（Codex）獨立檢查，避免同一個 AI 自己出題、自己打分。', 'I set the product direction and drove development: deciding what to build, how the screens work, how to test, and whether each round is accepted, sent back, or redirected. Claude Code wrote the code. Key plans and tests also went to a second AI, Codex, for an independent check, so the same AI wouldn’t write and grade its own test.') },
+        { t: 'p', text: b('我負責產品方向，並推進開發：決定要做什麼、畫面長怎樣、怎麼測驗，以及每一輪要接受、退回還是換方向。程式由 AI（Claude Code）寫；重要的計畫和測驗，另外請第二個 AI（Codex）獨立檢查，避免同一個 AI 自己出題、自己打分。', 'I set the product direction and drove development: deciding what to build, how the screens should work, how to test, and whether to accept each round, send it back, or change direction. Claude Code wrote the code. Key plans and tests also went to a second AI, Codex, for an independent check, so the same AI wouldn’t write and grade its own test.') },
         { t: 'h3', text: b('主線：每個階段的關鍵決策與成果', 'Key decisions and results by stage') },
         { t: 'table', head: [b('階段', 'Stage'), b('關鍵決策', 'Key decision'), b('階段成果', 'Result')], rows: [
           [b('1 確立產品方向', '1 Product direction'), b('決定 AI agent 助理該做什麼：先替顧問擬稿，顧問確認後才送出', 'Decide what the AI assistant does: draft for advisors, who approve before anything is sent'), b('目標從「AI agent 助理能獨立處理多少」，變成「顧問能不能更快、更放心地回覆」', 'The goal shifted from “How much can the AI assistant handle alone?” to “Can advisors reply faster and with more confidence?”')],
@@ -87,7 +87,7 @@ export const conciergeCase: Case = {
           [b('5 驗證品質與成本', '5 Quality and cost'), b('追問測試結果的原因，在相同條件下公平重測', 'Question the test result and retest fairly under the same conditions'), b('推翻「查資料庫比較差」的結論，相近品質下成本約降 78%', 'Overturned “lookup gives worse quality”; about 78% lower cost at similar quality')],
           [b('6 真實情境與 UX', '6 Real scenarios and UX'), b('「通過」不等於好，改用真實客人的問題考', '“Passing” isn’t good enough; test with real guest questions'), b('含找不到出處內容的回覆從 58% 降到 0%；顧問提出的介面問題已修正', 'Replies with unsourced content fell from 58% to 0%; interface issues raised by advisors were fixed')],
           [b('7 第一性原理', '7 First principles'), b('回到「回好一則訊息需要什麼」，重新設計整體做法', 'Go back to what a good reply to one message needs, and redesign the whole approach'), b('同樣 15 段對話，評分從 12.6 升到 17.4（滿分 20）', 'On the same 15 conversations, the score rose from 12.6 to 17.4 (out of 20)')],
-          [b('8 真實資料與個資', '8 Data and privacy'), b('讀內容判斷個資，不只靠固定規則', 'Spot personal data by reading the content, not by fixed rules alone'), b('2,730 段官網聊天對話完成去識別化，可供分析', '2,730 website chats masked and checked, ready for analysis')],
+          [b('8 真實資料與個資', '8 Data and privacy'), b('讀內容判斷個資，不只靠固定規則', 'Spot personal data by reading the content, not by fixed rules alone'), b('2,730 段官網聊天對話完成去識別化，可供分析', '2,730 website chats with personal data masked and checked, ready for analysis')],
           [b('9 找出知識缺口', '9 Knowledge gaps'), b('知識要由業務負責人確認後才接進 AI agent 助理', 'Knowledge goes to the AI assistant only after the business lead approves it'), b('找出客人常問、AI agent 助理卻沒資料的地方，整理出 121 張待審核的知識卡', 'Found common guest questions the AI assistant had no material for, and drafted 121 knowledge cards for review')],
         ], groups: [
           { at: 0, label: b('定位與原型（階段 1～3）', 'Direction and prototype (stages 1–3)') },
@@ -139,7 +139,7 @@ export const conciergeCase: Case = {
         [b('對話流程由誰管', 'Who runs the conversation flow'), b('在 Dify 平台上拉流程圖', 'Flowcharts drawn in Dify'), b('Dify 只負責寫回覆，對話流程由我們的系統管', 'Dify only writes replies; our own system runs the conversation flow')],
         [b('怎麼知道好不好', 'How quality is judged'), b('測試對話沒有評分，也沒有標準答案', 'Test chats had no scores or reference answers'), b('固定考題、真實客人問題，加上不記名評分', 'Fixed tests, real guest questions, and blind scoring')],
         [b('知識從哪裡來', 'Where knowledge comes from'), b('35 個知識庫，搜尋功能都查不到答案', '35 knowledge bases where search returned no answers'), b('官網內容、即時價格與酒店資料，加上從真實對話整理的知識卡', 'Website content, live prices and hotel details, plus knowledge cards from real chats')],
-        ], note: b('第 3 版是目前的版本；第 7 階段又在第 3 版裡重新設計了回覆的做法。', 'Version 3 is the current version. In stage 7, the way it writes replies was redesigned again within version 3.') },
+        ], note: b('第 3 版是目前的版本；第 7 階段又在第 3 版裡重新設計了回覆的做法。', 'Version 3 is the current version. Stage 7 redesigned how it writes replies, still within version 3.') },
       ],
     },
     {
@@ -426,7 +426,7 @@ export const conciergeCase: Case = {
       title: b('讓真實對話可以安全地拿來用', 'Masking real conversations so they can be analyzed'),
       blocks: [
         task({ no: '8-1', rtype: 'delivery', kind: K.privacy, title: b('建立兼顧個資保護與資料品質的處理流程', 'A process that protects personal data and preserves data quality'),
-          gist: b('2,730 段官網聊天對話完成去識別化，可供分析；4 段沒把握的另外隔離。', '2,730 website chats masked and checked, ready for analysis; 4 uncertain ones set aside.'),
+          gist: b('2,730 段官網聊天對話完成去識別化，可供分析；4 段沒把握的另外隔離。', '2,730 website chats with personal data masked and checked, ready for analysis; 4 we weren’t sure about were set aside.'),
           who: ['guest'],
           problem: b('這一批是官網聊天的 2,734 段客服對話（和第 6 階段的 LINE 對話是不同的資料），裡面有很多個資；用固定規則遮，連酒店品牌、地名都被當成人名遮掉。', 'This batch contained 2,734 website support chats (a different set from the LINE chats in stage 6), full of personal data; fixed rules hid hotel brands and place names as if they were people.'),
           quote: b('「你讀內容，好好的處理，機械式的還是會有問題。」', '“Read the content and handle it properly; anything mechanical will still go wrong.”'), quoteIn: 'cause',
@@ -504,10 +504,10 @@ export const conciergeCase: Case = {
         { t: 'h3', text: b('已經證明', 'Shown') },
         { t: 'list', items: [
           b('原型：可以接上 LINE 測試帳號收發訊息；AI agent 助理沒把握時會交給顧問，不會自己回客人。', 'Prototype: it sends and receives messages on a LINE test account, and the AI assistant hands off to an advisor when unsure instead of replying on its own.'),
-          b('測驗結果：送出的回覆不再含找不到出處的內容；固定考題中不再重問客人說過的事，更難的測驗中重複追問從 9 次降到 3 次。', 'Test results: in the test rounds, replies no longer contained unsourced content; the fixed test showed no more repeat questions, and in a harder test they fell from 9 to 3.'),
-          b('測驗結果：較便宜的 AI 用新做法，也勝過第 3 版改版前的做法，顯示做法值得優先改善。', 'Test results: even on a cheaper AI model, the new design beat version 3 before the redesign, which suggests the design is the thing to improve first.'),
-          b('測驗方法：有一套可以重做的測驗，之後每次修改都能比較。', 'Test method: a repeatable test now exists, so every future change can be compared.'),
-          b('知識：找出 AI agent 助理的知識缺口，客人常問的事，一半以上它手上還沒有資料。', 'Knowledge: the AI assistant’s knowledge gaps are mapped; it still lacks material for over half of what guests commonly ask.'),
+          b('測驗結果：送出的回覆不再含找不到出處的內容；固定考題中不再重問客人說過的事，更難的測驗中重複追問從 9 次降到 3 次。', 'Test results: in the test rounds, replies no longer contained unsourced content. The fixed test set showed no more repeat questions, and in a harder test they fell from 9 to 3.'),
+          b('測驗結果：較便宜的 AI 用新做法，也勝過第 3 版改版前的做法，顯示做法值得優先改善。', 'Test results: even on a cheaper AI model, the new design beat version 3 as it was before the redesign, which suggests the design is what to improve first.'),
+          b('測驗方法：有一套可以重做的測驗，之後每次修改都能比較。', 'Test method: there’s now a repeatable test, so results can be compared before and after each change.'),
+          b('知識：找出 AI agent 助理的知識缺口，客人常問的事，一半以上它手上還沒有資料。', 'Knowledge: the AI assistant’s knowledge gaps have been mapped. It still lacks the information to answer over half of what guests commonly ask.'),
         ] },
         { t: 'h3', text: b('還沒證明', 'Not yet shown') },
         { t: 'list', items: [

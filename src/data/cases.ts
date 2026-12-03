@@ -93,7 +93,7 @@ const realShotShort = b('WOTA 正式站實際畫面', 'Live WOTA product');
 const rawCases: Case[] = [
   {
     slug: 'booking',
-    glance: { problem: b('舊官網找酒店不夠好用，視覺也撐不起高端旅宿的定位。', 'The old site made finding a hotel harder than it should be, and its look didn\'t fit a luxury travel brand.'), decision: b('主導官網 3.0 的產品規劃與介面，先改搜尋與優惠的呈現，再把同一套設計延伸到 LINE 訂房。', 'I led product planning and UI design for website v3.0, starting with search and how deals are shown, then brought the same design to booking in LINE.'), result: b('官網 3.0 在 2024 年上線，LINE 訂房在 2026 年 5 月上線；上線後 30 天，酒店頁的完成訂單比例從 1～5% 升到 10% 以上。', 'Website v3.0 launched in 2024 and LINE booking in May 2026. In the 30 days after the v3.0 launch, the hotel-page booking rate rose from 1–5% to over 10%.') },
+    glance: { problem: b('舊官網找酒店不夠好用，視覺也撐不起高端旅宿的定位。', 'The old site made finding a hotel harder than it should be, and its look didn\'t fit a luxury travel brand.'), decision: b('主導官網 3.0 的產品規劃與介面，先改搜尋與優惠的呈現，再把同一套設計延伸到 LINE 訂房。', 'I led product planning and UI design for website v3.0, starting with search and how deals are shown, then brought the same design to booking in LINE.'), result: b('官網 3.0 在 2024 年上線，LINE 訂房在 2026 年 5 月上線；上線後 30 天，酒店頁的完成訂單比例從 1～5% 升到 10% 以上。', 'Website v3.0 launched in 2024 and LINE booking in May 2026. In the 30 days after the v3.0 launch, the hotel-page conversion rate rose from 1–5% to over 10%.') },
     no: '01',
     period: '2023 — NOW',
     eyebrow: 'Case 01 · Product Design · Multi-platform',
@@ -112,7 +112,7 @@ const rawCases: Case[] = [
     ],
     outcome: b('正式上線', 'Shipped'),
     kpis: [
-      ['10%+', b('官網 3.0 上線後，酒店頁的完成訂單比例（原 1～5%）', 'hotel-page booking rate after the v3.0 launch (was 1–5%)'), b('比較官網 3.0 上線前後各 30 天，酒店頁的完成訂單比例從 1～5% 升到 10% 以上（訂單比例來自 Mixpanel）。這是團隊一起交付的成果，我負責產品規劃、UI/UX 與驗收。', 'Comparing the 30 days before and after the v3.0 launch, the hotel-page booking rate rose from 1–5% to over 10% (booking rate from Mixpanel). This was a team result; I was responsible for product planning, UI/UX, and QA.')],
+      ['10%+', b('官網 3.0 上線後，酒店頁的完成訂單比例（原 1～5%）', 'hotel-page conversion rate after the v3.0 launch (was 1–5%)'), b('比較官網 3.0 上線前後各 30 天，酒店頁的完成訂單比例從 1～5% 升到 10% 以上（訂單比例來自 Mixpanel）。這是團隊一起交付的成果，我負責產品規劃、UI/UX 與驗收。', 'Mixpanel data for the 30 days before and after the v3.0 launch shows that the hotel-page conversion rate rose from 1–5% to over 10%. This was a team result; I was responsible for product planning, UI/UX, and QA.')],
       ['13', b('個面向客人的功能區完成 UI 設計', 'customer-facing modules designed'), b('官網 3.0 的 13 個面向客人的功能區（前台模組），UI 設計全部完成，每頁都附給工程的行為說明。', 'All 13 customer-facing modules of website v3.0 are fully designed, and every page has behavior notes for engineering.')],
       ['11', b('個共用元件庫，讓官網、LIFF 與通知信樣式一致', 'shared component libraries for web, LIFF, and email'), b('官網 3.0 的 Figma 元件頁共 735 個元件與變體，拆成 VI（品牌視覺規範）、字級、色彩、圖示、Email、通用元件等 11 個元件庫，官網、LIFF 與通知信都用同一套。', 'The website v3.0 Figma component page holds 735 components and variants, organized into 11 libraries (visual identity, type scale, color, icons, email, general components, and more) shared by the website, LIFF, and notification emails.')],
     ],
@@ -230,8 +230,8 @@ const rawCases: Case[] = [
         id: 'outcome', caps: ['pm', 'ui', 'fe'], tags: ['Outcome'], toc: b('成果與反思', 'Outcome'),
         title: b('官網變得典雅好找，LINE 成為新通路', 'A more refined site, easier search, and a new LINE channel'),
         blocks: [
-          { t: 'stats', items: [['10%+', b('酒店頁的完成訂單比例，上線前是 1～5%', 'hotel-page booking rate, up from 1–5% before launch')], ['<10', b('件 UI 相關 bug，上線前是 10～30 件', 'UI-related bugs, down from 10–30 before launch')], ['2', b('個訂房通路上線：官網 3.0 與 LINE 訂房', 'booking channels launched: website v3.0 and LINE')]] },
-          { t: 'p', text: b('數字比較官網 3.0 上線前後各 30 天（訂單比例來自 Mixpanel，bug 數來自 Jira）。這是團隊一起交付的成果，我負責產品規劃、UI/UX 與驗收。', 'Figures compare the 30 days before and after the v3.0 launch (booking rate from Mixpanel, bug counts from Jira). It was a team release; I was responsible for product planning, UI/UX, and QA.') },
+          { t: 'stats', items: [['10%+', b('酒店頁的完成訂單比例，上線前是 1～5%', 'hotel-page conversion rate, up from 1–5% before launch')], ['<10', b('件 UI 相關 bug，上線前是 10～30 件', 'UI-related bugs, down from 10–30 before launch')], ['2', b('個訂房通路上線：官網 3.0 與 LINE 訂房', 'booking channels launched: website v3.0 and LINE')]] },
+          { t: 'p', text: b('數字比較官網 3.0 上線前後各 30 天（訂單比例來自 Mixpanel，bug 數來自 Jira）。這是團隊一起交付的成果，我負責產品規劃、UI/UX 與驗收。', 'Figures compare the 30 days before and after the v3.0 launch (conversion rate from Mixpanel, bug counts from Jira). It was a team release; I was responsible for product planning, UI/UX, and QA.') },
           { t: 'h3', text: b('上線了什麼', 'What shipped') },
           { t: 'list', items: [b('官網 3.0（2024 年）：襯線體搭配中黑體的典雅風格，搜尋結果加上優惠標籤。', 'Website v3.0 (2024): a refined serif and sans pairing, with deal tags in search results.'), b('LINE 訂房（2026 年 5 月）：7 月加入信用卡購買會籍、英文版與 LINE 訂房通知。', 'Booking in LINE (May 2026): credit-card payment for memberships, an English version, and LINE booking notifications followed in July.')] },
           { t: 'h3', text: b('下次會怎麼做', 'What I\'d do next time') },
@@ -286,7 +286,7 @@ const rawCases: Case[] = [
         id: 'decisions', caps: ['pm'], tags: ['PM'], toc: b('關鍵決策', 'Decisions'),
         title: b('規則怎麼定', 'How the rules were settled'),
         blocks: [
-          { t: 'decision', q: b('我先前整理的版本和產品負責人發布的新規則衝突，怎麼整合成一份？', 'The version I had drafted earlier conflicted with the new rules the product owner released. How do they become one spec?'), a: b('以新規則為唯一來源，把兩版整合成 PRD v2.2', 'Treat the new rules as the single source of truth and merge both into PRD v2.2'), text: b('先前的版本以「1 晚＝1 點、點數可換會籍」為主軸；整合成 PRD v2.2 時，點數拆成只決定等級的「升等積分」與逐筆 24 個月到期的「累計房晚」，移除點數換會籍，改成達標自動升級。', 'My earlier version was built on "1 night = 1 point, and points can be exchanged for a higher tier." In PRD v2.2, points were split into upgrade points, which only set the tier, and accumulated room nights, each expiring after 24 months. Exchanging points for a higher tier was dropped; members now upgrade automatically once they hit the threshold.') },
+          { t: 'decision', q: b('我先前整理的版本和產品負責人發布的新規則衝突，怎麼整合成一份？', 'The version I had drafted earlier conflicted with the new rules the product owner released. How do I reconcile them in one spec?'), a: b('以新規則為唯一來源，把兩版整合成 PRD v2.2', 'Treat the new rules as the single source of truth and merge both into PRD v2.2'), text: b('先前的版本以「1 晚＝1 點、點數可換會籍」為主軸；整合成 PRD v2.2 時，點數拆成只決定等級的「升等積分」與逐筆 24 個月到期的「累計房晚」，移除點數換會籍，改成達標自動升級。', 'My earlier version was built on "1 night = 1 point, and points can be exchanged for a higher tier." In PRD v2.2, points were split into upgrade points, which only set the tier, and accumulated room nights, each expiring after 24 months. Exchanging points for a higher tier was dropped; members now upgrade automatically once they hit the threshold.') },
           { t: 'decision', q: b('房晚要算付費的晚數，還是實際入住的晚數？', 'Count paid nights or nights actually stayed?'), a: b('以有效入住晚數為基準', 'Count valid nights actually stayed'), text: b('例如「住三付二」這類贈送的房晚也應該計入。這個決定要同步到 PRD、API、帳本、QA 與客服 FAQ，不能只改其中一處。', 'Free nights from offers like "stay 3, pay 2" count too. The decision had to land in the PRD, API, points ledger, QA, and FAQ at the same time, not in just one of them.') },
           { t: 'diagram', kind: 'rules', caption: b('示意圖 · 依專案文件中的數字重繪', 'Diagram · redrawn from project figures') },
           { t: 'decision', q: b('兩種累積機制同時推進，要一次做完還是分段上線？', 'Two earning systems at once: ship together or in phases?'), a: b('分段上線，先定義 Phase 1 範圍', 'In phases, starting with a clearly scoped Phase 1'), text: b('我釐清房晚和積分同時上線時會互相影響的地方之後，把「舊積分停止累積」「新功能可分批開關」「舊資料轉移」拆成獨立任務，降低一次上線過多功能的風險。', 'I mapped where nights and points would affect each other if they launched together, then split the work into separate tasks: stopping old-point accrual, feature flags for a staged rollout, and migrating old data. That lowered the risk of packing too much into one release.') },
@@ -394,7 +394,7 @@ const rawCases: Case[] = [
     ],
     kpis: [
       ['129', b('個狀態畫面', 'state screens'), b('11 月 6 日第一階段完成 18 個頁面、63 個狀態畫面，11 月 12 日擴充到 129 個。每個畫面都用正式頁面的程式，只把資料換成假的。', 'Phase 1 wrapped on Nov 6 with 18 pages and 63 state screens, growing to 129 by Nov 12. Every screen runs the production page code, with only the data swapped for fake data.')],
-      ['4', b('種寬度真的重新排版，不只是縮小', 'widths with real responsive layouts, not scaled-down screenshots'), b('1440、1280、1024、375 四種寬度都用正式頁面的程式重新排版。檢查一個狀態的時間，從準備帳號、資料約 30 分鐘縮短到 1 分鐘內；這是我自己的估計，沒有正式計時。', 'Each of the 1440, 1280, 1024, and 375px widths re-lays out the production page code. Checking one state used to take about 30 minutes of setting up an account and data, and now takes under a minute; that’s my own estimate, not a timed measurement.')],
+      ['4', b('種寬度真的重新排版，不只是縮小', 'viewport widths with real responsive layouts, not scaled-down screenshots'), b('1440、1280、1024、375 四種寬度都用正式頁面的程式重新排版。檢查一個狀態的時間，從準備帳號、資料約 30 分鐘縮短到 1 分鐘內；這是我自己的估計，沒有正式計時。', 'At viewport widths of 1440, 1280, 1024, and 375px, the layout adapts using the actual production page code. Checking a single state used to take about 30 minutes, including setting up an account and test data. It now takes under a minute. That’s my own estimate, not a timed measurement.')],
       ['2', b('個正式站的顯示錯誤，在檢查時發現並回報', 'live display bugs found and reported during checks'), b('驗證過程中，發現 2 個已經在正式站影響會員的會員獎勵卡片顯示錯誤，回報給團隊修正。', 'Checks turned up 2 display bugs in member rewards cards that were already affecting members on the live site. I reported both to the team.')],
     ],
     hero: {
@@ -532,7 +532,7 @@ const rawCases: Case[] = [
         id: 'problem', caps: ['pm'], tags: ['PM'], toc: b('問題', 'Problem'),
         title: b('只看得到數字，不知道原因', 'Numbers without reasons'),
         blocks: [
-          { t: 'p', text: b('這個網站就是由我主導產品規劃與介面的官網 3.0（Case 01）。當初上線時沒有先定義要看的指標和事件，所以 2026 年我回頭補上量測，用數據和錄影檢查自己交付的產品。', 'This is website v3.0 (Case 01), the redesign where I led product planning and UI. We hadn\'t defined metrics or events before launch, so in 2026 I went back, added the tracking, and used data and recordings to check the product I had shipped.') },
+          { t: 'p', text: b('這個網站就是由我主導產品規劃與介面的官網 3.0（Case 01）。當初上線時沒有先定義要看的指標和事件，所以 2026 年我回頭補上量測，用數據和錄影檢查自己交付的產品。', 'This is website v3.0 (Case 01), the redesign for which I led product planning and UI design. We hadn\'t defined metrics or events before launch, so in 2026 I went back, added the tracking, and used data and recordings to check the product I had shipped.') },
           { t: 'flow', items: [b('AI 初步判斷：登入有一半失敗', 'AI\'s first read: half of logins fail'), b('看錄影複查：送出帳密的人 85～90% 成功', 'Recordings: 85–90% of submitted logins succeed'), b('真正卡點：被要求登入的那一刻，以及登入後回不到表單', 'Real bottleneck: the login prompt, and not returning to the form'), b('交付：41 項排好順序的改版建議', 'Delivered: 41 prioritized recommendations')] },
           { t: 'p', text: b('團隊在 Mixpanel（網站數據分析工具）看得到流量下滑、轉換偏低，但不知道原因、也不知道客人卡在哪一步。更麻煩的是，原始數據混了約 26% 的機器流量，部分事件定義也有錯，直接引用會得出錯誤結論。這個案例裡的數字，都已排除機器流量、修正事件定義。', 'The team could see traffic dropping and low conversion in Mixpanel, but not why or where guests got stuck. Worse, about 26% of raw traffic was bots and some events were misdefined, so taking the numbers at face value would lead to the wrong conclusions. Every figure in this case study excludes bot traffic and uses the corrected event definitions.') },
           { t: 'callout', title: b('目標', 'Goal'), text: b('交給產品團隊一份附證據、可以直接排進開發時程的改版清單，也讓每次改版上線後，都能量到它有沒有帶來改善。', 'Give the product team an evidence-backed fix list they can schedule right away, and a way to measure whether each fix helps once it ships.') },
@@ -544,7 +544,7 @@ const rawCases: Case[] = [
         id: 'decisions', caps: ['pm', 'ui'], tags: ['PM', 'UI / UX'], toc: b('關鍵決策', 'Decisions'),
         title: b('分析方法怎麼定', 'Choosing the analysis method'),
         blocks: [
-          { t: 'decision', q: b('要相信數據，還是看使用者實際怎麼操作？', 'Trust the numbers or watch real behavior?'), a: b('以錄影為核心，數據只是背景', 'Recordings first, numbers as context'), text: b('我用 Mixpanel 數據、Clarity 的使用者操作錄影，以及 GTM（設定網站要記錄哪些行為的工具）裡的事件定義三方交叉驗證，重要的結論都要能在錄影裡找到對應的行為。錄影工具會自動遮蔽客人輸入的內容，分析只看操作行為。', 'Key conclusions had to match behavior visible in Clarity recordings, cross-checked against Mixpanel and the event definitions in GTM (the tool that sets what the site tracks). The recording tool automatically masks what guests type, so the analysis covers behavior only.') },
+          { t: 'decision', q: b('要相信數據，還是看使用者實際怎麼操作？', 'Trust the numbers or watch real behavior?'), a: b('以錄影為核心，數據只是背景', 'Recordings first, numbers as context'), text: b('我用 Mixpanel 數據、Clarity 的使用者操作錄影，以及 GTM（設定網站要記錄哪些行為的工具）裡的事件定義三方交叉驗證，重要的結論都要能在錄影裡找到對應的行為。錄影工具會自動遮蔽客人輸入的內容，分析只看操作行為。', 'Key conclusions had to be supported by behavior seen in Clarity recordings, and were cross-checked against Mixpanel data and the event definitions in GTM (the tool used to configure what the site tracks). The recording tool automatically masks what guests type, so the analysis covers behavior only.') },
           { t: 'decision', q: b('結論怎麼確定不是看錯？', 'How do we know a conclusion is right?'), a: b('換角度重新抽樣檢查 7 輪', 'Seven rounds of re-sampling and cross-checking'), text: b('我複查的 16 項主要結論中，4 項被推翻、6 項被修正。例如「登入有一半失敗」被推翻：實際送出帳密後有 85 到 90% 成功，問題在別處。', 'Of the 16 main conclusions I re-checked, 4 were overturned and 6 revised. "Half of logins fail" was wrong: 85–90% succeed once credentials are submitted. The problem was elsewhere.') },
           { t: 'decision', q: b('問題這麼多，先修哪個？', 'Many issues. Which first?'), a: b('依證據強度與影響排優先', 'Rank by evidence strength and impact'), text: b('41 項發現每項都附證據強度、建議解法與優先等級，另外記下 16 項已排除的說法，避免團隊重複討論。', 'Each of the 41 findings has an evidence rating, proposed fix, and priority. Another 16 ruled-out claims are recorded so the team doesn\'t revisit them.') },
         ],
@@ -632,7 +632,7 @@ const rawCases: Case[] = [
   },
   {
     slug: 'research',
-    glance: { problem: b('自我成長社群的成員越來越少，業主不知道原因，也從沒做過使用者研究。', 'A personal growth community was losing members, and the client didn\'t know why and had never done user research.'), decision: b('團隊分成三組，分別研究活躍、流失與潛在用戶；我負責活躍用戶組的主訪。', 'Three teams each studied one group: active, lapsed, and prospective members. I led the interviews for the active-member team.'), result: b('18 場訪談，整理成三類建議向業主簡報。', '18 interviews, synthesized into three areas of recommendations presented to the client.') },
+    glance: { problem: b('自我成長社群的成員越來越少，業主不知道原因，也從沒做過使用者研究。', 'A personal growth community was losing members, and the client didn\'t know why and had never done user research.'), decision: b('團隊分成三組，分別研究活躍、流失與潛在用戶；我負責活躍用戶組的主訪。', 'Each of the three teams studied a different group: active, lapsed, or prospective members. I led the interviews for the active-member team.'), result: b('18 場訪談，整理成三類建議向業主簡報。', '18 interviews, synthesized into three areas of recommendations presented to the client.') },
     no: '05',
     period: '2022.10 — 2023.02',
     eyebrow: 'Case 05 · UX Research',
@@ -907,12 +907,12 @@ const rawCases: Case[] = [
  */
 // 第三個值是收合按鈕的文字，直接預告裡面的內容（整站審閱 C-6）；分工表沿用「看 AI 與我的分工」
 const FOLD: Record<string, [string, number, T?][]> = {
-  booking: [['design', 8, b('看官網的 Figma 檔與元件庫規模', 'Website Figma files and component libraries')], ['design', 11, b('看 LIFF 的設計規模與設計系統手冊', 'LIFF design scope and design system guidelines')], ['i18n', 2, b('看四種語言的檢查範圍', 'How the four languages were checked')], ['build', 1, b('看 2023～2026 年的驗收與修正紀錄', 'QA and fix records, 2023–2026')], ['build', 2]],
+  booking: [['design', 8, b('看官網的 Figma 檔與元件庫規模', 'Website Figma files and component libraries')], ['design', 11, b('看 LIFF 的設計規模與設計系統手冊', 'LIFF design scope and design system guidelines')], ['i18n', 2, b('看四種語言的檢查範圍', 'How the four language versions were checked')], ['build', 1, b('看 2023～2026 年的驗收與修正紀錄', 'QA issues and fixes, 2023–2026')], ['build', 2]],
   rewards: [['build', 1], ['outcome', 5, b('看規格的版本演進', 'How the spec evolved')]],
   'ui-spec': [['build', 1], ['outcome', 1, b('看工具從 63 個擴充到 129 個狀態的過程', 'How the tool grew from 63 to 129 states')]],
   analytics: [['build', 1]],
   research: [['fieldwork', 0, b('看招募與訪談細節', 'Recruiting and interview details')]],
-  memory: [['build', 2, b('看字幕延遲與錄音保存的數字', 'Caption delay and recording safety figures')], ['build', 3]],
+  memory: [['build', 2, b('看字幕延遲與錄音保存的數字', 'Caption latency and recording reliability metrics')], ['build', 3]],
   concierge: [],
 };
 const detailsLabel = b('看細節與數據', 'Details and figures');

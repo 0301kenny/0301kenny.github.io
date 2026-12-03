@@ -27,8 +27,8 @@ export const conciergeCase: Case = {
   title: b('WOTA AI agent 助理：\n從真實對話出發，設計可靠的顧問工作台', 'WOTA AI assistant:\ndesigning a reliable advisor workbench from real conversations'),
   cardTitle: b('WOTA AI agent 助理：從真實對話出發，設計可靠的顧問工作台', 'WOTA AI assistant: designing a reliable advisor workbench from real conversations'),
   lead: b(
-    '面對訂房、禮遇、接送等各種 LINE 詢問，AI agent 助理先替 WOTA 的真人顧問擬好回覆，再由顧問確認送出。透過固定考題和真實客人問題反覆測試，重新設計它看對話、找資料和寫回覆的方式；在測驗中，含找不到出處內容的回覆從 58% 降到 0%，重問客人說過的事也從 14 次降到 0 次。',
-    'Whether guests ask on LINE about bookings, perks, or transfers, an AI assistant (an AI agent working for WOTA’s human advisors) drafts the reply, and an advisor checks it before it goes out. Through repeated testing with a fixed test set and real guest questions, I redesigned how it reads the conversation, finds information, and writes replies. In testing, replies with unsourced content fell from 58% to 0%, and questions about things guests had already said dropped from 14 to 0.',
+    '面對訂房、禮遇、接送等各種 LINE 詢問，AI agent 助理先替 WOTA 的真人顧問擬好回覆，再由顧問確認送出。透過固定考題和真實客人問題反覆測試，重新設計 AI 助理理解人類對話、找資料和寫回覆的方式。',
+    'Whether guests ask on LINE about bookings, perks, or transfers, an AI assistant (an AI agent working for WOTA’s human advisors) drafts the reply, and an advisor checks it before it goes out. Through repeated testing with a fixed test set and real guest questions, I redesigned how the AI assistant understands human conversation, finds information, and writes replies.',
   ),
   chips: ['Product Design', 'AI Product', 'LLM Evaluation', 'Privacy'],
   meta: [

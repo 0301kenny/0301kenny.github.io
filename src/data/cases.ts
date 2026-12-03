@@ -92,8 +92,8 @@ const rawCases: Case[] = [
     title: b('WOTA 跨平台旅宿訂房：\n官網 3.0 改版，以及延伸到 LINE 與銀行白牌', 'WOTA cross-platform hotel booking:\nthe website v3.0 redesign and its extension to LINE and bank partner sites'),
     cardTitle: b('WOTA 跨平台旅宿訂房體驗', 'WOTA hotel booking across web, LINE, and bank sites'),
     lead: b(
-      '舊官網找酒店不夠好用，也少了高端旅宿該有的質感。我主導官網 3.0 改版的產品規劃與介面設計：重新整理酒店搜尋，例如在結果加上優惠標籤；字體改成襯線體搭配中黑體，讓整體變得典雅。官網 3.0 在 2024 年上線，之後再把同樣的設計延伸到 LINE 裡的訂房網頁（LIFF），兩邊共用同一組設計元件，也共用同一份四種語言的文案。',
-      "Finding a hotel on the old website took more effort than it should, and the site didn't feel like a luxury travel brand. I led product planning and UI design for the v3.0 redesign. I reworked hotel search, adding deal tags to results, and paired a serif with a medium-weight sans for a more refined look. Website v3.0 launched in 2024. I then brought the same design to a booking site inside LINE, the messaging app most people in Taiwan use (built with LIFF). The two now share one component set and one source of copy in four languages.",
+      '舊官網不易找酒店，視覺也不足以呈現高端旅宿質感。我主導官網 3.0 的產品規劃與介面設計，在搜尋結果加入優惠標籤，並以襯線體搭配中黑體，定調整體高雅感。2024 年上線後，再將設計延伸至 LINE 訂房，兩端共用設計元件與四種語言文案。',
+      "The old website made hotels hard to find, and its look didn't live up to a luxury travel brand. I led product planning and UI design for website v3.0, adding deal tags to search results and pairing a serif with a medium-weight sans to set an elegant tone. After the 2024 launch, I brought the same design to booking in LINE, Taiwan's main messaging app. The two share one component set and one set of copy in four languages.",
     ),
     chips: ['Product Design', 'UX Flow', 'i18n', 'Frontend'],
     meta: [
@@ -495,8 +495,8 @@ const rawCases: Case[] = [
     title: b('網站行為分析：\n找出訂單卡在哪一步', 'Website behavior analysis:\nfinding where bookings stall'),
     cardTitle: b('網站行為分析：找出訂單卡在哪一步', 'Website behavior analysis: where bookings get stuck'),
     lead: b(
-      '團隊只看得到流量和轉換的表面數字，不知道客人卡在哪裡。我對照使用者的操作錄影和網站數據，找出客人最常卡住的兩個地方：一是要先登入才能繼續訂房，二是從廣告點進來的酒店頁看不到價格。同時設定每週自動產出追蹤報告，之後改版就能比較前後的差異。',
-      'The team could see top-line traffic and conversion, but not where guests got stuck. By comparing session recordings with site analytics, I pinned down the two points where guests stalled most often: they had to log in before they could continue booking, and hotel pages reached from ads showed no price. I also set up an automated weekly report, so every fix can be measured before and after.',
+      '團隊只看得到流量和轉換的表面數字，不知道客人卡在哪裡。我對照使用者的操作錄影和網站數據，找出客人最常卡住的兩個地方：一是要先登入才能繼續訂房，二是從廣告點進來的酒店頁看不到價格。',
+      'The team could see top-line traffic and conversion, but not where guests got stuck. By comparing session recordings with site analytics, I pinned down the two points where guests stalled most often: they had to log in before they could continue booking, and hotel pages reached from ads showed no price.',
     ),
     chips: ['UX Research', 'Mixpanel', 'Clarity', 'GTM'],
     meta: [
